@@ -322,7 +322,7 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  font-size: clamp(2.25rem, 4.1vw, 3.65rem);
   font-weight: 600;
 }
 
@@ -387,7 +387,7 @@ h3 {
 }
 
 .hero-content {
-  max-width: 780px;
+  max-width: 920px;
 }
 
 .hero-kicker {
@@ -593,7 +593,7 @@ h3 {
   background: var(--emerald-soft);
 }
 
-.stage-pill[data-cc-stage="1"].is-active {
+button.stage-pill[data-cc-stage="1"].is-active {
   border-color: var(--crimson);
   color: #fecaca;
   background: var(--crimson-soft);
@@ -1083,6 +1083,7 @@ h3 {
   font-size: 11.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .diff-stage {
