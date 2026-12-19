@@ -312,31 +312,16 @@
       clearProps: "transform"
     });
 
-    /* Desktop pinned ScrollTrigger keynote stage */
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 961px)", () => {
-      ScrollTrigger.create({
-        trigger: "#command-center",
-        start: "top top",
-        end: "+=1500",
-        pin: "#ccPin",
-        scrub: 0.4,
-        onUpdate: (self) => {
-          const p = self.progress;
-          if (p < 0.34) {
-            applyStage(0);
-            scanBeam.style.opacity = "0";
-          } else if (p < 0.72) {
-            applyStage(1);
-            const local = (p - 0.34) / 0.38;
-            scanBeam.style.opacity = "1";
-            scanBeam.style.top = `${(local * 96).toFixed(1)}%`;
-          } else {
-            applyStage(2);
-            scanBeam.style.opacity = "0";
-          }
-        }
-      });
+    /* One-time scan sweep on first entry (never fights manual pill clicks!) */
+    ScrollTrigger.create({
+      trigger: "#command-center",
+      start: "top 65%",
+      once: true,
+      onEnter: () => {
+        applyStage(1);
+        scanBeam.style.opacity = "1";
+        gsap.fromTo(scanBeam, { top: "0%", opacity: 1 }, { top: "98%", opacity: 0, duration: 1.05, ease: "power2.inOut" });
+      }
     });
 
     /* Subtle batch entrance on autopsy cards */
@@ -426,7 +411,7 @@
     window.setTimeout(() => {
       drawer.hidden = true;
       backdrop.hidden = true;
-    }, 320);
+    }, 240);
   }
 
   document.querySelectorAll(".ws-row").forEach((row) => {
