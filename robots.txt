@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tailorsystems.run.place/sitemap.xml
