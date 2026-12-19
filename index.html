@@ -63,7 +63,10 @@
             TS@1 connects read-only across Shopify, Meta Ads, 3PL billing portals, warehouse return bins, and factory PDFs to intercept silent cash leaks before funds leave the bank.
           </p>
           <div class="hero-actions reveal-line">
-            <a class="btn btn-primary magnetic" href="#command-center">Inspect live command center</a>
+            <a class="btn btn-primary btn-specular magnetic" href="#command-center">
+              <span class="btn-specular-glow" aria-hidden="true"></span>
+              <span class="btn-label">Inspect live command center</span>
+            </a>
             <a class="btn btn-ghost magnetic" href="#diagnostic">Request 48-hour check</a>
           </div>
         </div>
@@ -118,7 +121,7 @@
             </div>
           </div>
 
-          <div class="workstation specular-card" id="workstation" data-stage="0">
+          <div class="workstation specular-card star-border" id="workstation" data-stage="0">
             <div class="scan-beam" id="scanBeam" aria-hidden="true"></div>
             <div class="ws-topbar">
               <div class="ws-brand">
@@ -224,6 +227,95 @@
           <div class="unit-legend">
             <span><i class="dot-emerald"></i>Protected margin</span>
             <span><i class="dot-crimson"></i>Illustrative handoff drag (mirrors 6–12% unaudited band)</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT 1 & 2: Interactive Activity Ribbon + Live Rewrite Diff -->
+        <div class="forensic-duo">
+          <div class="ribbon-card specular-card" id="activityRibbon" aria-label="Interactive margin curve across 60 days">
+            <div class="ribbon-top">
+              <div>
+                <p class="ribbon-kicker">Activity Ribbon · Net order value retained</p>
+                <div class="ribbon-readout-line">
+                  <span class="ribbon-value" id="ribbonVal">$89.50</span>
+                  <span class="ribbon-unit">of $100.00</span>
+                </div>
+              </div>
+              <span class="ribbon-delta is-loss" id="ribbonDelta">-$10.50 vs Day 0</span>
+            </div>
+            <div class="ribbon-chart" id="ribbonChart" role="slider" tabindex="0" aria-label="Scrub Day 0 to Day 60 order margin" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+              <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ribbonGradLoss" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="ribbonGradOk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="ribbonClip">
+                    <rect id="ribbonClipRect" x="0" y="0" width="600" height="180"/>
+                  </clipPath>
+                </defs>
+                <line x1="0" y1="36" x2="600" y2="36" class="rib-grid"/>
+                <line x1="0" y1="90" x2="600" y2="90" class="rib-grid"/>
+                <line x1="0" y1="144" x2="600" y2="144" class="rib-grid"/>
+                <path id="ribbonBasePath" class="rib-line-ghost" d=""/>
+                <g clip-path="url(#ribbonClip)">
+                  <path id="ribbonAreaPath" fill="url(#ribbonGradLoss)" d=""/>
+                  <path id="ribbonActivePath" class="rib-line-active" d=""/>
+                </g>
+                <line id="ribbonCursorLine" class="rib-cursor-line" x1="600" y1="0" x2="600" y2="180"/>
+                <circle id="ribbonHalo" class="rib-halo" cx="600" cy="128" r="10"/>
+                <circle id="ribbonDot" class="rib-dot" cx="600" cy="128" r="4"/>
+              </svg>
+              <div class="ribbon-pill" id="ribbonPill">Day 60</div>
+            </div>
+            <div class="ribbon-axis">
+              <span>Day 0</span>
+              <span>Day 14 (3PL)</span>
+              <span>Day 19</span>
+              <span>Day 42 (PDF)</span>
+              <span>Day 60</span>
+            </div>
+            <p class="ribbon-note" id="ribbonNote">Drag or hover across the curve to compare retained margin at each handoff. Illustrative trace.</p>
+          </div>
+
+          <div class="diff-card specular-card" aria-label="Interactive invoice rewrite diff">
+            <div class="diff-top">
+              <div>
+                <p class="ribbon-kicker">Rewrite Diff · Factory PDF page 9</p>
+                <h3 class="diff-title">Vendor invoice vs TS@1 verified</h3>
+              </div>
+              <span class="diff-tag">Drag divider</span>
+            </div>
+            <div class="diff-stage" id="diffStage">
+              <div class="diff-pane diff-before">
+                <span class="diff-label is-crimson">Vendor billed (AP cleared)</span>
+                <div class="diff-lines">
+                  <div class="diff-line"><span>EVA assembly (38.4k u)</span><span>$211,200</span></div>
+                  <div class="diff-line"><span>Cartons &amp; inserts</span><span>$19,840</span></div>
+                  <div class="diff-line is-bad"><span>Mold fee ($0.42/u)</span><span>$16,128</span></div>
+                  <div class="diff-line diff-sum"><span>Wire total</span><span class="is-crimson">$247,168</span></div>
+                </div>
+              </div>
+              <div class="diff-pane diff-after" id="diffAfter">
+                <span class="diff-label is-emerald">TS@1 verified (pre-wire hold)</span>
+                <div class="diff-lines">
+                  <div class="diff-line"><span>EVA assembly (38.4k u)</span><span>$211,200</span></div>
+                  <div class="diff-line"><span>Cartons &amp; inserts</span><span>$19,840</span></div>
+                  <div class="diff-line is-good"><span>Mold cap cleared</span><span>$0</span></div>
+                  <div class="diff-line diff-sum"><span>Verified wire</span><span class="is-emerald">$231,040</span></div>
+                </div>
+              </div>
+              <div class="diff-handle" id="diffHandle" aria-hidden="true">
+                <span>&#8596;</span>
+              </div>
+              <label class="sr-only" for="diffRange">Compare vendor invoice with TS@1 verified amount</label>
+              <input id="diffRange" class="diff-range" type="range" min="0" max="100" value="52">
+            </div>
+            <p class="ribbon-note">Illustrative line-item diff showing MSA Clause 7.3 tooling cap enforcement ($16,128 held pre-wire).</p>
           </div>
         </div>
 

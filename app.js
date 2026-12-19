@@ -42,19 +42,25 @@
     }
 
     function drawGrid(ox, oy) {
-      ctx.strokeStyle = "rgba(255,255,255,0.035)";
+      /* Topography-inspired subtle animated contour waves */
+      ctx.strokeStyle = "rgba(16, 185, 129, 0.055)";
       ctx.lineWidth = 1;
-      const step = 64;
-      for (let x = -step; x < width + step; x += step) {
+      for (let row = 0; row < 11; row++) {
         ctx.beginPath();
-        ctx.moveTo(x + ox * 0.35, 0);
-        ctx.lineTo(x + ox * 0.35, height);
+        const baseY = (row / 10) * height;
+        for (let x = 0; x <= width; x += 28) {
+          const wave = Math.sin(x * 0.0045 + tick * 0.7 + row * 0.65) * 18 + Math.cos(x * 0.009 - tick * 0.35 + row) * 8;
+          const y = baseY + wave + oy * 0.25;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
         ctx.stroke();
       }
-      for (let y = -step; y < height + step; y += step) {
+      ctx.strokeStyle = "rgba(255,255,255,0.025)";
+      for (let x = 0; x < width + 80; x += 80) {
         ctx.beginPath();
-        ctx.moveTo(0, y + oy * 0.35);
-        ctx.lineTo(width, y + oy * 0.35);
+        ctx.moveTo(x + ox * 0.28, 0);
+        ctx.lineTo(x + ox * 0.28, height);
         ctx.stroke();
       }
     }
@@ -433,7 +439,7 @@
     if (e.key === "Escape" && !drawer.hidden) closeDrawer();
   });
 
-  /* 6. ORDER AUTOPSY TOGGLE + LIVE MARGIN BAR */
+  /* 6. ORDER AUTOPSY TOGGLE + LIVE MARGIN BAR + ACTIVITY RIBBON + REWRITE DIFF */
   const traceBtns = document.querySelectorAll("[data-trace-mode]");
   const autopsyGrid = document.getElementById("autopsyGrid");
   const segIntact = document.getElementById("segIntact");
@@ -446,9 +452,136 @@
   const leakWidths = ["3.1%", "2.2%", "2.8%", "2.4%"];
   const unitBarReadout = document.getElementById("unitBarReadout");
 
+  const ribbonCard = document.getElementById("activityRibbon");
+  const ribbonChart = document.getElementById("ribbonChart");
+  const ribbonBasePath = document.getElementById("ribbonBasePath");
+  const ribbonAreaPath = document.getElementById("ribbonAreaPath");
+  const ribbonActivePath = document.getElementById("ribbonActivePath");
+  const ribbonClipRect = document.getElementById("ribbonClipRect");
+  const ribbonCursorLine = document.getElementById("ribbonCursorLine");
+  const ribbonHalo = document.getElementById("ribbonHalo");
+  const ribbonDot = document.getElementById("ribbonDot");
+  const ribbonPill = document.getElementById("ribbonPill");
+  const ribbonVal = document.getElementById("ribbonVal");
+  const ribbonDelta = document.getElementById("ribbonDelta");
+  const ribbonNote = document.getElementById("ribbonNote");
+
+  const lossSeries = [
+    { day: 0, val: 96.9, label: "9:03 PM — Broken-size ad tax absorbed (-$3.10)" },
+    { day: 1, val: 96.9, label: "Day 1 — Order packed at 0.9 kg" },
+    { day: 3, val: 94.7, label: "Day 3 — Dim-weight surcharge buried in CSV (-$2.20)" },
+    { day: 14, val: 94.7, label: "Day 14 — Carrier dispute window closes permanently" },
+    { day: 19, val: 94.7, label: "Day 19 — Wrong-fit return enters Inspection Queue" },
+    { day: 30, val: 91.9, label: "Day 30 — Unchecked return + dup PO holding drag (-$2.80)" },
+    { day: 42, val: 89.5, label: "Day 42 — Expired mold fee clears wire on PDF p.9 (-$2.40)" },
+    { day: 60, val: 89.5, label: "Day 60 — Autopsy complete ($10.50 silent drag)" }
+  ];
+  const watchedSeries = [
+    { day: 0, val: 100.0, label: "9:03 PM — Depleted variant spend flagged early" },
+    { day: 1, val: 100.0, label: "Day 1 — Order packed at 0.9 kg" },
+    { day: 3, val: 100.0, label: "Day 2 — Credit-memo packet queued inside window" },
+    { day: 14, val: 100.0, label: "Day 14 — Zero expired carrier claims" },
+    { day: 19, val: 100.0, label: "Day 19 — Return logged with 48h SLA timer" },
+    { day: 30, val: 100.0, label: "Day 22 — Duplicate PO blocked pending dock netting" },
+    { day: 42, val: 100.0, label: "Day 42 — Expired mold fee held pre-wire" },
+    { day: 60, val: 100.0, label: "Day 60 — Full $100.00 order value protected" }
+  ];
+
+  let ribbonWatched = false;
+  let ribbonDay = 60;
+
+  function sampleSeries(series, day) {
+    if (day <= series[0].day) return series[0];
+    for (let i = 0; i < series.length - 1; i++) {
+      const a = series[i];
+      const b = series[i + 1];
+      if (day >= a.day && day <= b.day) {
+        const t = (day - a.day) / Math.max(1, b.day - a.day);
+        return { day, val: a.val + (b.val - a.val) * t, label: t < 0.5 ? a.label : b.label };
+      }
+    }
+    return series[series.length - 1];
+  }
+
+  function mapX(day) { return (day / 60) * 600; }
+  function mapY(val) { return 160 - ((val - 86) / 16) * 136; }
+
+  function renderRibbon() {
+    const series = ribbonWatched ? watchedSeries : lossSeries;
+    const pts = series.map((p) => `${mapX(p.day).toFixed(1)},${mapY(p.val).toFixed(1)}`);
+    const lineD = `M ${pts.join(" L ")}`;
+    const areaD = `${lineD} L 600,180 L 0,180 Z`;
+    ribbonBasePath.setAttribute("d", lineD);
+    ribbonActivePath.setAttribute("d", lineD);
+    ribbonAreaPath.setAttribute("d", areaD);
+    ribbonAreaPath.setAttribute("fill", ribbonWatched ? "url(#ribbonGradOk)" : "url(#ribbonGradLoss)");
+    ribbonCard.classList.toggle("is-watched", ribbonWatched);
+
+    const sample = sampleSeries(series, ribbonDay);
+    const cx = mapX(ribbonDay);
+    const cy = mapY(sample.val);
+    ribbonClipRect.setAttribute("width", String(cx));
+    ribbonCursorLine.setAttribute("x1", String(cx));
+    ribbonCursorLine.setAttribute("x2", String(cx));
+    ribbonHalo.setAttribute("cx", String(cx));
+    ribbonHalo.setAttribute("cy", String(cy));
+    ribbonDot.setAttribute("cx", String(cx));
+    ribbonDot.setAttribute("cy", String(cy));
+    const pct = Math.max(6, Math.min(94, (ribbonDay / 60) * 100));
+    ribbonPill.style.left = `${pct}%`;
+    ribbonPill.textContent = `Day ${Math.round(ribbonDay)}`;
+    ribbonVal.textContent = `$${sample.val.toFixed(2)}`;
+    const diff = sample.val - 100;
+    if (Math.abs(diff) < 0.05) {
+      ribbonDelta.textContent = "0.0% leaked";
+      ribbonDelta.className = "ribbon-delta is-ok";
+    } else {
+      ribbonDelta.textContent = `-$${Math.abs(diff).toFixed(2)} vs Day 0`;
+      ribbonDelta.className = "ribbon-delta is-loss";
+    }
+    ribbonNote.textContent = sample.label;
+    ribbonChart.setAttribute("aria-valuenow", String(Math.round(ribbonDay)));
+  }
+
+  function scrubRibbon(clientX) {
+    const r = ribbonChart.getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+    ribbonDay = t * 60;
+    renderRibbon();
+  }
+
+  let ribbonDragging = false;
+  ribbonChart.addEventListener("pointerdown", (e) => {
+    ribbonDragging = true;
+    scrubRibbon(e.clientX);
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (ribbonDragging) scrubRibbon(e.clientX);
+  }, { passive: true });
+  window.addEventListener("pointerup", () => { ribbonDragging = false; });
+  ribbonChart.addEventListener("pointermove", (e) => {
+    if (!ribbonDragging) scrubRibbon(e.clientX);
+  }, { passive: true });
+  ribbonChart.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { ribbonDay = Math.max(0, ribbonDay - 3); renderRibbon(); }
+    if (e.key === "ArrowRight") { ribbonDay = Math.min(60, ribbonDay + 3); renderRibbon(); }
+  });
+  renderRibbon();
+
+  /* Rewrite Diff slider */
+  const diffRange = document.getElementById("diffRange");
+  const diffStage = document.getElementById("diffStage");
+  if (diffRange && diffStage) {
+    const updateDiff = () => diffStage.style.setProperty("--split", `${diffRange.value}%`);
+    diffRange.addEventListener("input", updateDiff);
+    updateDiff();
+  }
+
   traceBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const watched = btn.dataset.traceMode === "watched";
+      ribbonWatched = watched;
+      renderRibbon();
       traceBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
