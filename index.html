@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tailor Systems | TS@1 Profit-Protection Layer for D2C Brands</title>
-  <meta name="description" content="TS@1 monitors the operational blind spots between Shopify, Meta Ads, 3PL billing, warehouse returns, and factory PDFs. Free 48-hour read-only diagnostic on your last 90 days.">
-  <meta name="theme-color" content="#080A0C">
+  <title>Tailor Systems | TS@1 Profit-Protection Infrastructure</title>
+  <meta name="description" content="TS@1 watches every handoff between Shopify, Meta Ads, 3PL billing, return quarantine, and factory PDFs. Read-only profit-protection layer for scaling D2C and Shopify Plus brands.">
+  <meta name="theme-color" content="#06080A">
   <meta property="og:title" content="Tailor Systems — TS@1 Profit-Protection Layer">
-  <meta property="og:description" content="Recover the margin hidden between Shopify, Meta Ads, 3PL bills, returns, and factory PDFs. Read-only. Zero tool replacement.">
+  <meta property="og:description" content="Interactive forensic command center for scaling D2C brands. Read-only. Zero tool replacement.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tailorsystems.run.place/">
-  <meta property="og:image" content="https://tailorsystems.run.place/assets/grok-proof.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080A0C'/%3E%3Cpath d='M7 9h18v3.2h-7.4V23h-3.2V12.2H7V9z' fill='%23F2F4F7'/%3E%3Ccircle cx='23.5' cy='21.5' r='3' fill='%2310B981'/%3E%3C/svg%3E">
+  <meta property="og:image" content="./assets/grok-proof.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306080A'/%3E%3Cpath d='M7 9h18v3.2h-7.4V23h-3.2V12.2H7V9z' fill='%23F4F6F9'/%3E%3Ccircle cx='23.5' cy='21.5' r='3' fill='%2310B981'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -19,186 +18,291 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Tailor Systems home">
-        <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#101418" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-          <path d="M7 9h18v3.2h-7.4V23h-3.2V12.2H7V9z" fill="#F2F4F7"/>
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0F1419" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M7 9h18v3.2h-7.4V23h-3.2V12.2H7V9z" fill="#F4F6F9"/>
           <circle cx="23.5" cy="21.5" r="3" fill="#10B981"/>
         </svg>
         <span class="brand-name">Tailor Systems</span>
+        <span class="brand-tag">TS@1</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#trace">Order trace</a>
-        <a href="#estimator">Leak estimator</a>
-        <a href="#architecture">How TS@1 works</a>
-        <a href="#benchmark">Benchmark</a>
+        <a href="#command-center">Live system</a>
+        <a href="#trace">Order autopsy</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#benchmark">Proof</a>
       </nav>
-      <a class="btn btn-sm btn-primary" href="#diagnostic">Free 48-hr check</a>
+      <a class="btn btn-sm btn-primary magnetic" href="#diagnostic">Free 48-hr check</a>
     </div>
   </header>
 
   <main id="main">
+    <!-- HERO: Live interactive forensic conduit canvas -->
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Recover the margin hidden between your tools.</h1>
-          <p class="hero-lead">
-            Tailor Systems installs TS@1, a read-only profit-protection layer across Shopify, Meta Ads, 3PL billing, warehouse returns, and factory PDFs. Built strictly for scaling D2C and DTC brands, without replacing the stack your team already runs.
+      <canvas id="signalCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-kicker reveal-line">
+            <span class="live-dot" aria-hidden="true"></span>
+            Private profit-protection infrastructure for D2C and Shopify Plus
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#diagnostic">Request free 48-hour check</a>
-            <a class="btn btn-ghost" href="#trace">Read the 60-day order trace</a>
+          <h1 class="hero-title">
+            <span class="mask"><span class="reveal-line">Every tool stays green.</span></span>
+            <span class="mask"><span class="reveal-line">We watch the hallway</span></span>
+            <span class="mask"><span class="reveal-line">between them.</span></span>
+          </h1>
+          <p class="hero-lead reveal-line">
+            TS@1 connects read-only across Shopify, Meta Ads, 3PL billing portals, warehouse return bins, and factory PDFs to intercept silent cash leaks before funds leave the bank.
+          </p>
+          <div class="hero-actions reveal-line">
+            <a class="btn btn-primary magnetic" href="#command-center">Inspect live command center</a>
+            <a class="btn btn-ghost magnetic" href="#diagnostic">Request 48-hour check</a>
           </div>
-          <dl class="hero-facts">
-            <div>
-              <dt>Access model</dt>
-              <dd>Read-only shadow mode first</dd>
-            </div>
-            <div>
-              <dt>Diagnostic window</dt>
-              <dd>Last 90 days in 48 hours</dd>
-            </div>
-            <div>
-              <dt>Core markets</dt>
-              <dd>India, UK, and US brands</dd>
-            </div>
-          </dl>
         </div>
 
-        <aside class="ledger-panel" aria-label="Illustrative annual leakage summary">
-          <div class="ledger-top">
-            <span class="ledger-title">Unaudited exposure summary</span>
-            <div class="segmented" role="group" aria-label="Reference currency">
-              <button type="button" class="seg-btn is-active" data-hero-currency="USD" aria-pressed="true">$10M rev</button>
-              <button type="button" class="seg-btn" data-hero-currency="INR" aria-pressed="false">₹100Cr rev</button>
-            </div>
+        <div class="hero-telemetry reveal-line">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Unaudited leak band</span>
+            <span class="telemetry-value">6–12%</span>
+            <span class="telemetry-sub">annual revenue (Grok model)</span>
           </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">At $10M annual rev</span>
+            <span class="telemetry-value is-emerald">$600K–$1.2M</span>
+            <span class="telemetry-sub">recoverable exposure</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">At ₹100Cr annual rev</span>
+            <span class="telemetry-value is-emerald">₹6Cr–₹12Cr</span>
+            <span class="telemetry-sub">8–15 margin points</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Deployment posture</span>
+            <span class="telemetry-value">Read-only</span>
+            <span class="telemetry-sub">zero tool replacement</span>
+          </div>
+        </div>
+      </div>
 
-          <div class="ledger-rows">
-            <div class="ledger-row">
-              <div>
-                <p class="row-name">Broken-size Meta ad spend</p>
-                <p class="row-note">Benchmark: 15–30%+ of apparel ad spend</p>
-              </div>
-              <span class="row-val is-leak" data-hero-row="ads">High</span>
-            </div>
-            <div class="ledger-row">
-              <div>
-                <p class="row-name">3PL weight and surcharge drift</p>
-                <p class="row-note">Benchmark: 2–5% of logistics spend</p>
-              </div>
-              <span class="row-val is-leak" data-hero-row="logistics">14-day clock</span>
-            </div>
-            <div class="ledger-row">
-              <div>
-                <p class="row-name">Return quarantine and duplicate POs</p>
-                <p class="row-note">Base RTO hit: 5–8% plus holding drag</p>
-              </div>
-              <span class="row-val is-leak" data-hero-row="returns">14–21 days</span>
-            </div>
-            <div class="ledger-row">
-              <div>
-                <p class="row-name">Co-packer and factory PDF creep</p>
-                <p class="row-note">Benchmark: 3–10% COGS inflation</p>
-              </div>
-              <span class="row-val is-leak" data-hero-row="cogs">PDF buried</span>
-            </div>
-          </div>
-
-          <div class="ledger-total">
-            <div>
-              <p class="total-label">Combined annual band (6–12%)</p>
-              <p class="total-sub">8–15 margin points when unaudited</p>
-            </div>
-            <p class="total-figure" id="heroTotalFigure">$600K – $1.2M</p>
-          </div>
-          <p class="ledger-foot">Source benchmark verified via Grok analysis on unaudited scaling D2C brands. See unedited capture below.</p>
-        </aside>
+      <div class="hero-stream-legend" aria-hidden="true">
+        <span>SHOPIFY</span>
+        <span>META ADS</span>
+        <span>3PL BILLING</span>
+        <span>FACTORY PDF</span>
       </div>
     </section>
 
+    <!-- SIGNATURE MOMENT: Scroll-Pinned Live Forensic Command Center -->
+    <section id="command-center" class="cc-section">
+      <div class="cc-pin" id="ccPin">
+        <div class="container cc-wrap">
+          <div class="cc-header">
+            <div>
+              <h2>Live forensic command center</h2>
+              <p class="section-intro">
+                Scroll to watch TS@1 ingest four green silos, sweep every cross-tool handoff, and lock deterministic dispute packets. Click any row to inspect the underlying evidence.
+              </p>
+            </div>
+            <div class="cc-stage-pills" role="tablist" aria-label="Command center stage">
+              <button type="button" class="stage-pill is-active" data-cc-stage="0" role="tab" aria-selected="true">01 Silos green</button>
+              <button type="button" class="stage-pill" data-cc-stage="1" role="tab" aria-selected="false">02 Scan &amp; flag</button>
+              <button type="button" class="stage-pill" data-cc-stage="2" role="tab" aria-selected="false">03 Protected</button>
+            </div>
+          </div>
+
+          <div class="workstation specular-card" id="workstation" data-stage="0">
+            <div class="scan-beam" id="scanBeam" aria-hidden="true"></div>
+            <div class="ws-topbar">
+              <div class="ws-brand">
+                <span class="ws-dot" id="wsDot"></span>
+                <span class="ws-title">TS@1 / EXCEPTION LEDGER</span>
+                <span class="ws-badge">Simulated sample ledger</span>
+              </div>
+              <div class="ws-kpis">
+                <div class="ws-kpi">
+                  <span class="ws-kpi-label">Stage</span>
+                  <span class="ws-kpi-val" id="wsStageLabel">INGESTION</span>
+                </div>
+                <div class="ws-kpi">
+                  <span class="ws-kpi-label">Flagged exposure</span>
+                  <span class="ws-kpi-val" id="wsCounter">$0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-columns" aria-hidden="true">
+              <span>Case ID</span>
+              <span>Handoff checked</span>
+              <span>Conflict signal</span>
+              <span>Status</span>
+              <span>Delta</span>
+            </div>
+
+            <div class="ws-rows" id="wsRows">
+              <button type="button" class="ws-row" data-case="CASE-SKU-904">
+                <span class="ws-id">CASE-SKU-904</span>
+                <span class="ws-handoff">Shopify variants × Meta Ads</span>
+                <span class="ws-signal">Core size 9 at qty 0 while ad set spends</span>
+                <span class="ws-status" data-s0="META: GREEN" data-s1="FLAGGED" data-s2="ALERT QUEUED">META: GREEN</span>
+                <span class="ws-delta">$18,400</span>
+              </button>
+
+              <button type="button" class="ws-row" data-case="CASE-14D-881">
+                <span class="ws-id">CASE-14D-881</span>
+                <span class="ws-handoff">3PL CSV × Carrier MSA</span>
+                <span class="ws-signal">0.9 kg parcel billed in 2.0 kg dim tier</span>
+                <span class="ws-status" data-s0="3PL: GREEN" data-s1="DAY 2 OF 14" data-s2="PACKET READY">3PL: GREEN</span>
+                <span class="ws-delta">$11,260</span>
+              </button>
+
+              <button type="button" class="ws-row" data-case="CASE-BIN-219">
+                <span class="ws-id">CASE-BIN-219</span>
+                <span class="ws-handoff">Return quarantine × Open POs</span>
+                <span class="ws-signal">1,420 units ungraded &gt;18d before dup PO</span>
+                <span class="ws-status" data-s0="WMS: GREEN" data-s1="HOLD REVIEW" data-s2="PO BLOCKED">WMS: GREEN</span>
+                <span class="ws-delta">$34,800</span>
+              </button>
+
+              <button type="button" class="ws-row" data-case="CASE-MOLD-042">
+                <span class="ws-id">CASE-MOLD-042</span>
+                <span class="ws-handoff">Factory PDF p.9 × Tooling cap</span>
+                <span class="ws-signal">Expired mold fee billed +38,400 units past cap</span>
+                <span class="ws-status" data-s0="AP: MATCHED" data-s1="PRE-WIRE STOP" data-s2="WIRE HELD">AP: MATCHED</span>
+                <span class="ws-delta">$16,128</span>
+              </button>
+            </div>
+
+            <div class="ws-footer">
+              <span class="ws-hint">Click any row above to inspect the full forensic evidence packet, contract clause, and rule formula.</span>
+              <span class="ws-rule-note">Deterministic rules verify arithmetic · Models only parse PDFs</span>
+            </div>
+          </div>
+
+          <div class="cc-progress-bar" aria-hidden="true">
+            <div class="cc-progress-fill" id="ccProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER AUTOPSY: Interactive $100 Unit-Economics Deconstruction -->
     <section id="trace" class="section border-top">
       <div class="container">
         <div class="section-head split-head">
           <div>
             <h2>Autopsy of a single $100 order</h2>
             <p class="section-intro">
-              Most margin loss never looks like fraud. It happens across four normal handoffs where every tool reports green inside its own silo. Illustrative single-order trace:
+              Four normal handoffs over 60 days. Flip the switch to watch the exact same Tuesday with TS@1 acting as witness across every transition.
             </p>
           </div>
-          <div class="trace-toggle" role="group" aria-label="Trace mode">
+          <div class="segmented" role="group" aria-label="Autopsy simulation mode">
             <button type="button" class="seg-btn is-active" data-trace-mode="unwatched" aria-pressed="true">Without TS@1</button>
             <button type="button" class="seg-btn" data-trace-mode="watched" aria-pressed="false">With TS@1</button>
           </div>
         </div>
 
-        <ol class="timeline" id="orderTimeline">
-          <li class="timeline-step">
-            <span class="step-time">9:03 PM</span>
-            <div class="step-body">
-              <div class="state-unwatched">
-                <h3>Sold-out size still buys clicks</h3>
-                <p>Size 9 sold out four days earlier, yet Meta keeps serving traffic into broken size runs before the buyer at 9:14 PM finally checks out. Industry benchmarks show 15–30%+ of apparel ad spend leaking here.</p>
-              </div>
-              <div class="state-watched" hidden>
-                <h3>Broken-size spend flagged in real time</h3>
-                <p>TS@1 compares live Shopify variant depth against active Meta ad sets and alerts before spend compounds into depleted size runs.</p>
-              </div>
+        <div class="unit-bar-wrap specular-card">
+          <div class="unit-bar-head">
+            <span class="unit-bar-title">Illustrative $100 order margin bar</span>
+            <span class="unit-bar-readout" id="unitBarReadout">$89.50 intact · $10.50 silent drag</span>
+          </div>
+          <div class="unit-bar" role="img" aria-label="Visual margin breakdown showing how four leaks erode a 100 dollar order">
+            <span class="seg-intact" id="segIntact" style="width: 89.5%"></span>
+            <span class="seg-leak seg-l1" id="segL1" style="width: 3.1%" title="Dead-size ad tax"></span>
+            <span class="seg-leak seg-l2" id="segL2" style="width: 2.2%" title="3PL weight bump"></span>
+            <span class="seg-leak seg-l3" id="segL3" style="width: 2.8%" title="Quarantine holding drag"></span>
+            <span class="seg-leak seg-l4" id="segL4" style="width: 2.4%" title="Expired mold fee"></span>
+          </div>
+          <div class="unit-legend">
+            <span><i class="dot-emerald"></i>Protected margin</span>
+            <span><i class="dot-crimson"></i>Illustrative handoff drag (mirrors 6–12% unaudited band)</span>
+          </div>
+        </div>
+
+        <div class="autopsy-grid" id="autopsyGrid">
+          <article class="autopsy-card specular-card tilt-card">
+            <div class="card-top">
+              <span class="card-time">9:03 PM</span>
+              <span class="card-flag">Ad waste</span>
             </div>
-          </li>
-          <li class="timeline-step">
-            <span class="step-time">Day 1</span>
-            <div class="step-body">
-              <div class="state-unwatched">
-                <h3>Weight tier bumped on row 28,412</h3>
-                <p>A 0.9 kg parcel triggers a bowed-carton scan on the carrier sorter, pushing it into the next dimensional weight tier inside a monthly CSV nobody opens line by line. The 14-day dispute clock starts silently.</p>
-              </div>
-              <div class="state-watched" hidden>
-                <h3>Credit-memo packet queued on Day 2</h3>
-                <p>Automated rate-card checks catch the dimensional weight mismatch inside the carrier dispute window and build a timestamped evidence packet. Never blindly short-pay a tech-enabled 3PL, which triggers warehouse credit holds.</p>
-              </div>
+            <div class="state-unwatched">
+              <h3>Size 9 sold out four days ago</h3>
+              <p>Shoppers keep clicking an active Meta ad for depleted sizes before the buyer at 9:14 PM finally checks out, subsidizing dead clicks.</p>
             </div>
-          </li>
-          <li class="timeline-step">
-            <span class="step-time">Day 19</span>
-            <div class="step-body">
-              <div class="state-unwatched">
-                <h3>Return sits ungraded for 18 days</h3>
-                <p>Five days after the dispute window closes, the order returns for fit. It stalls inside a quarantine bin while inventory reads zero available. Ops places a panic duplicate purchase order, locking cash twice in cardboard.</p>
-              </div>
-              <div class="state-watched" hidden>
-                <h3>Aging SLA alert blocks the duplicate PO</h3>
-                <p>Quarantine dwell-time alerts escalate returns exceeding threshold hours and net pending dock returns against open purchase orders before capital gets committed twice.</p>
-              </div>
+            <div class="state-watched" hidden>
+              <h3>Depleted variant spend halted</h3>
+              <p>Live Shopify depth sync flags broken size runs before paid traffic keeps compounding into out-of-stock SKUs.</p>
             </div>
-          </li>
-          <li class="timeline-step">
-            <span class="step-time">Day 42</span>
-            <div class="step-body">
-              <div class="state-unwatched">
-                <h3>Expired mold fee cleared on page 9</h3>
-                <p>The factory sends a scanned invoice PDF carrying an amortized tooling charge whose contracted volume cap cleared months ago. Accounts payable verifies the total against the PO and wires the funds.</p>
-              </div>
-              <div class="state-watched" hidden>
-                <h3>Clause check catches the fee pre-wire</h3>
-                <p>Language models parse the unstructured invoice PDF against contracted unit caps, and deterministic arithmetic rules verify the overcharge before payment approval clears.</p>
-              </div>
+            <p class="card-bench">Benchmark: 15–30%+ apparel ad waste</p>
+          </article>
+
+          <article class="autopsy-card specular-card tilt-card">
+            <div class="card-top">
+              <span class="card-time">Day 1</span>
+              <span class="card-flag">14-day clock</span>
             </div>
-          </li>
-        </ol>
+            <div class="state-unwatched">
+              <h3>Weight bumped on row 28,412</h3>
+              <p>A 0.9 kg parcel triggers a bowed-carton scan, bumping tiers inside a monthly carrier CSV nobody reads line by line.</p>
+            </div>
+            <div class="state-watched" hidden>
+              <h3>Credit-memo packet queued Day 2</h3>
+              <p>Rate-card verification catches the surcharge inside the window. Never blindly short-pay a tech-enabled 3PL (avoids credit holds).</p>
+            </div>
+            <p class="card-bench">Benchmark: 2–5% logistics spend</p>
+          </article>
+
+          <article class="autopsy-card specular-card tilt-card">
+            <div class="card-top">
+              <span class="card-time">Day 19</span>
+              <span class="card-flag">Quarantine</span>
+            </div>
+            <div class="state-unwatched">
+              <h3>Ungraded bin triggers dup PO</h3>
+              <p>Wrong-fit return sits 18 days inside Inspection Queue. Stock reads zero, ops places a duplicate factory PO, locking cash twice.</p>
+            </div>
+            <div class="state-watched" hidden>
+              <h3>Dwell SLA blocks duplicate PO</h3>
+              <p>Escalates returns past agreed hours and nets pending dock stock against open purchase orders before capital commits twice.</p>
+            </div>
+            <p class="card-bench">Benchmark: 5–8% RTO + holding drag</p>
+          </article>
+
+          <article class="autopsy-card specular-card tilt-card">
+            <div class="card-top">
+              <span class="card-time">Day 42</span>
+              <span class="card-flag">PDF buried</span>
+            </div>
+            <div class="state-unwatched">
+              <h3>Expired mold fee clears wire</h3>
+              <p>Page 9 of a scanned factory PDF keeps charging amortized tooling whose contracted volume cap cleared months ago.</p>
+            </div>
+            <div class="state-watched" hidden>
+              <h3>Clause check stops wire pre-payout</h3>
+              <p>Document parser extracts line 14 against contracted unit caps, and deterministic math freezes payment before funds clear.</p>
+            </div>
+            <p class="card-bench">Benchmark: 3–10% COGS creep</p>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- INTERACTIVE LEAK ESTIMATOR -->
     <section id="estimator" class="section border-top">
       <div class="container">
         <div class="estimator-wrap">
           <div class="estimator-controls">
-            <h2>Estimate your unaudited exposure</h2>
+            <h2>Quantify your unaudited band</h2>
             <p class="section-intro">
-              Move the slider to see what the benchmarked 6–12% annual leakage band represents at your current revenue scale.
+              Drag to your current annual revenue to see the 6–12% unaudited leakage band in real dollars or rupees.
             </p>
             <div class="control-row">
               <div class="segmented" role="group" aria-label="Calculator currency">
@@ -216,69 +320,35 @@
             </div>
           </div>
 
-          <div class="estimator-readout" aria-live="polite">
-            <div class="readout-block">
-              <p class="readout-label">Low end (6% of revenue)</p>
-              <p class="readout-value" id="lowLeak">$600K</p>
+          <div class="estimator-readout specular-card" aria-live="polite">
+            <div class="readout-grid">
+              <div>
+                <p class="readout-label">Low end (6%)</p>
+                <p class="readout-value" id="lowLeak">$600K</p>
+              </div>
+              <div>
+                <p class="readout-label">High end (12%)</p>
+                <p class="readout-value is-crimson" id="highLeak">$1.2M</p>
+              </div>
             </div>
-            <div class="readout-block">
-              <p class="readout-label">High end (12% of revenue)</p>
-              <p class="readout-value is-leak" id="highLeak">$1.2M</p>
+            <div class="readout-bar" aria-hidden="true">
+              <span id="estFill" style="width: 28%"></span>
             </div>
-            <div class="readout-divider"></div>
             <p class="readout-note" id="monthlyNote">
-              That is roughly $50K to $100K per month crossing between systems without a reconciliation witness. Actual recovery depends on your brand's historical audit.
+              Roughly $50K to $100K per month crossing between systems without a reconciliation witness. Actual recovery depends on your historical audit.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="architecture" class="section border-top">
-      <div class="container">
-        <div class="section-head">
-          <h2>How TS@1 is engineered</h2>
-          <p class="section-intro">
-            Five specialized checks wired into one command center. Hard rules verify every number. Language models only read unstructured PDFs and contract clauses, never arithmetic.
-          </p>
-        </div>
-
-        <div class="spec-table" role="region" aria-label="TS@1 system architecture">
-          <div class="spec-row">
-            <div class="spec-name">Ad-inventory guard</div>
-            <div class="spec-inputs">Shopify variants × Meta Ads</div>
-            <div class="spec-desc">Detects active paid spend landing on depleted core sizes and high-bounce out-of-stock SKUs before budget compounds.</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">3PL rate-card auditor</div>
-            <div class="spec-inputs">Carrier CSV/PDF × MSA clauses</div>
-            <div class="spec-desc">Checks dimensional weight tiers, fuel index creep, and unvouched accessorials, assembling timestamped credit-memo packets inside 14–30 day dispute windows.</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Quarantine and PO shield</div>
-            <div class="spec-inputs">WMS return logs × open POs</div>
-            <div class="spec-desc">Escalates ungraded return bins past agreed dwell thresholds and nets pending dock stock against draft purchase orders to stop duplicate cash lockup.</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Factory PDF and tooling auditor</div>
-            <div class="spec-inputs">Supplier invoices × BOM caps</div>
-            <div class="spec-desc">Flags expired mold or die amortization fees billed past volume caps, excess co-packer scrap yield, and missed tier rebates on incoming PDFs.</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Pre-payout command center</div>
-            <div class="spec-inputs">Read-only ledger + audit row</div>
-            <div class="spec-desc">One unified exception view stamped with case IDs and human sign-off gates. Rolls out in read-only shadow mode with zero disruption to existing tools.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- BENCHMARK PROOF -->
     <section id="benchmark" class="section border-top">
       <div class="container benchmark-grid">
         <div class="benchmark-copy">
-          <h2>Independent benchmark verification</h2>
+          <h2>Public benchmark receipt</h2>
           <p class="section-intro">
-            We asked Grok publicly to stress-test the four operational leaks across scaling D2C brands in the ₹50–200Cr band. This unedited output is the baseline we reference, never fabricated case studies.
+            We asked Grok publicly to stress-test the four leaks across unaudited ₹50–200Cr D2C brands. No fabricated client counts, no invented case studies.
           </p>
           <ul class="clean-list">
             <li><span>6–12%</span> annual revenue loss (8–15 margin points) when unaudited</li>
@@ -288,19 +358,20 @@
             <li><span>3–10%</span> COGS creep from co-packer yield and billing variance</li>
           </ul>
         </div>
-        <figure class="proof-frame">
+        <figure class="proof-frame specular-card tilt-card">
           <img src="./assets/grok-proof.png" width="760" height="590" loading="lazy" alt="Unedited screenshot of Grok estimating 6 to 12 percent annual revenue loss across four D2C operational leaks, totaling 6 to 12 crore rupees recoverable at 100 crore revenue.">
           <figcaption>Unedited public Grok output captured December 18, 2026.</figcaption>
         </figure>
       </div>
     </section>
 
+    <!-- DIAGNOSTIC BRIEF BUILDER -->
     <section id="diagnostic" class="section border-top">
       <div class="container diagnostic-grid">
         <div class="diagnostic-copy">
-          <h2>Start with a free 48-hour read-only check</h2>
+          <h2>Start with a free 48-hour read-only diagnostic</h2>
           <p class="section-intro">
-            Before discussing any retainer, we inspect exports from the last 90 days in shadow mode and hand back a line-item summary of what we find. No tool replacement and no live write access required.
+            We inspect exports from your last 90 days in shadow mode and return a line-item summary before discussing any retainer. Zero write access and zero tool changes.
           </p>
           <div class="direct-contacts">
             <div class="contact-item">
@@ -319,15 +390,14 @@
             </div>
           </div>
           <p class="profile-links">
-            Follow updates on
             <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            and
-            <a href="https://www.instagram.com/tailorsystems.in/" target="_blank" rel="noopener noreferrer">Instagram</a>.
+            ·
+            <a href="https://www.instagram.com/tailorsystems.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
           </p>
         </div>
 
-        <div class="brief-builder" aria-label="Build diagnostic email draft">
-          <h3>Prepare your email brief</h3>
+        <div class="brief-builder specular-card" aria-label="Build diagnostic email draft">
+          <h3>Build your diagnostic brief</h3>
           <div class="field">
             <label for="brandInput">Brand name</label>
             <input id="brandInput" type="text" placeholder="Example: Acme Footwear" autocomplete="organization">
@@ -341,7 +411,7 @@
             </select>
           </div>
           <fieldset class="field">
-            <legend>Priority blind spots to include</legend>
+            <legend>Priority handoffs to audit</legend>
             <div class="check-grid">
               <label class="check-item"><input type="checkbox" name="focus" value="Broken-size Meta ad spend" checked> Meta ads</label>
               <label class="check-item"><input type="checkbox" name="focus" value="3PL billing & 14-day disputes" checked> 3PL bills</label>
@@ -350,7 +420,7 @@
             </div>
           </fieldset>
           <div class="brief-actions">
-            <a id="mailtoBtn" class="btn btn-primary" href="mailto:audit@tailorsystems.run.place">Open email draft</a>
+            <a id="mailtoBtn" class="btn btn-primary magnetic" href="mailto:audit@tailorsystems.run.place">Open email draft</a>
             <button id="copyBriefBtn" type="button" class="btn btn-ghost">Copy brief</button>
           </div>
           <p id="briefStatus" class="brief-status" role="status" aria-live="polite"></p>
@@ -361,11 +431,30 @@
 
   <footer class="site-footer border-top">
     <div class="container footer-inner">
-      <p>Tailor Systems · TS@1 Profit-Protection Layer · Pune, India &amp; Global</p>
-      <p>Direct: <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a></p>
+      <p>Tailor Systems · TS@1 Profit-Protection Infrastructure · Pune, India &amp; Global</p>
+      <p>Mail desk: <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a></p>
     </div>
   </footer>
 
+  <!-- EVIDENCE SLIDE-OVER DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="evidence-drawer" id="evidenceDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-case" id="drawerCase">CASE-MOLD-042</p>
+        <h3 id="drawerTitle">Expired mold amortization fee</h3>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close evidence drawer">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <span class="drawer-disclaimer">Simulated sample evidence packet · Illustrative trace</span>
+      <a class="btn btn-sm btn-primary" href="#diagnostic" id="drawerCta">Request this check</a>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
