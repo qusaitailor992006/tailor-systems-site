@@ -467,7 +467,7 @@ a {
 =================================================== */
 .cinema-track {
   position: relative;
-  height: 760vh; /* Smooth, deliberate scroll through 00..08 */
+  height: 520vh; /* Snappy, responsive scroll through 00..08 */
 }
 
 .cinema-stage {

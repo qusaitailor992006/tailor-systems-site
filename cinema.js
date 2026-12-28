@@ -37,140 +37,177 @@
       my = e.clientY / Math.max(1, h);
     }, { passive: true });
 
-    /* Precompute normalized shape coordinates in [-1, 1] space */
+    /* Precompute exact crisp geometric coordinates in [-1, 1] space (zero fuzzy clouds!) */
     const shapes = Array.from({ length: TOTAL_CHAPTERS }, () => []);
     const rng = (seed) => {
       const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
       return x - Math.floor(x);
     };
 
+    /* Exact TS monogram sampler directly from ts-logo-final.svg geometry (viewBox 256x256 -> centered [-0.66..+0.66]) */
+    const sPts = [
+      [205, 93], [198, 84], [186, 81], [171, 81], [156, 82],
+      [147, 90], [145, 101], [149, 113], [160, 122], [177, 127],
+      [194, 132], [205, 141], [207, 154], [202, 166], [190, 173],
+      [174, 175], [158, 174], [145, 170], [139, 162]
+    ];
+    function sampleTS(i, total) {
+      const tCut = Math.floor(total * 0.44);
+      if (i < tCut) {
+        // Exact T: top bar (x:42..118, y:68..94) + stem (x:67..93, y:94..188)
+        const u = i / Math.max(1, tCut);
+        if (u < 0.42) {
+          const cols = 16;
+          const k = Math.floor((u / 0.42) * cols * 4);
+          const col = k % cols;
+          const row = Math.floor(k / cols) % 4;
+          const gx = 42 + (col / (cols - 1)) * 76;
+          const gy = 68 + (row / 3) * 26;
+          return { x: (gx - 128) / 118, y: (gy - 128) / 118, c: 0 };
+        }
+        const rows = 18;
+        const k = Math.floor(((u - 0.42) / 0.58) * rows * 4);
+        const col = k % 4;
+        const row = Math.floor(k / 4) % rows;
+        const gx = 67 + (col / 3) * 26;
+        const gy = 94 + (row / (rows - 1)) * 94;
+        return { x: (gx - 128) / 118, y: (gy - 128) / 118, c: 0 };
+      }
+      // Exact S centerline + crisp normal stroke thickness (26px)
+      const sCount = Math.max(1, total - tCut);
+      const local = i - tCut;
+      const lane = (local % 5) - 2; // 5 clean parallel lanes across stroke width
+      const along = Math.floor(local / 5) / Math.max(1, Math.floor(sCount / 5));
+      const f = Math.min(sPts.length - 1.001, along * (sPts.length - 1));
+      const idx = Math.floor(f);
+      const frac = f - idx;
+      const p0 = sPts[idx], p1 = sPts[idx + 1];
+      const cx = p0[0] + (p1[0] - p0[0]) * frac;
+      const cy = p0[1] + (p1[1] - p0[1]) * frac;
+      const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+      const len = Math.max(0.001, Math.hypot(dx, dy));
+      const nx = -dy / len, ny = dx / len;
+      const offset = lane * 5.2;
+      return { x: (cx + nx * offset - 128) / 118, y: (cy + ny * offset - 128) / 118, c: 1 };
+    }
+
     for (let i = 0; i < COUNT; i++) {
       const u = i / COUNT;
       const r1 = rng(i * 1.13);
-      const r2 = rng(i * 2.71);
 
-      /* 00: Intro — 7 glowing clusters on an orbital ring */
+      /* 00: Intro — 7 razor-clean concentric dot spheres (3 white + 4 emerald) on an exact orbital arc */
       const cIdx = i % 7;
-      const cAng = (cIdx / 7) * Math.PI * 2 - Math.PI / 2;
-      const spread = 0.08 + r1 * 0.14;
-      const pAng = r2 * Math.PI * 2;
+      const cAng = -Math.PI * 0.85 + (cIdx / 6) * (Math.PI * 1.7);
+      const localIdx = Math.floor(i / 7);
+      const perDot = Math.ceil(COUNT / 7);
+      const ringT = (localIdx % perDot) / perDot;
+      const rSub = ringT < 0.25 ? 0.032 : (ringT < 0.58 ? 0.068 : 0.106);
+      const tNorm = ringT < 0.25 ? (ringT / 0.25) : (ringT < 0.58 ? ((ringT - 0.25) / 0.33) : ((ringT - 0.58) / 0.42));
+      const ringA = tNorm * Math.PI * 2;
       shapes[0].push({
-        x: Math.cos(cAng) * 0.54 + Math.cos(pAng) * spread,
-        y: Math.sin(cAng) * 0.44 + Math.sin(pAng) * spread * 0.9,
+        x: Math.cos(cAng) * 0.56 + Math.cos(ringA) * rSub,
+        y: Math.sin(cAng) * 0.44 + Math.sin(ringA) * rSub,
         c: cIdx < 3 ? 0 : 1
       });
 
-      /* 01: Concierge — Crisp acoustic voice waveform */
-      const wx = (u * 2 - 1) * 0.88;
-      const env = Math.pow(Math.max(0, Math.cos(wx * Math.PI * 0.54)), 0.8);
-      const waveIdx = i % 3;
-      const phase = waveIdx * 0.55;
+      /* 01: Concierge — Crisp symmetric voice equalizer bars (3 clean ribbons) */
+      const barCount = 34;
+      const bIdx = i % barCount;
+      const rowB = Math.floor(i / barCount);
+      const maxRowB = Math.ceil(COUNT / barCount);
+      const bxNorm = bIdx / (barCount - 1) - 0.5;
+      const barH = Math.max(0.05, Math.abs(Math.sin(bxNorm * 8.4)) * Math.cos(bxNorm * Math.PI * 0.88) * 0.56);
+      const yFrac = (rowB / Math.max(1, maxRowB - 1)) * 2 - 1;
       shapes[1].push({
-        x: wx,
-        y: Math.sin(wx * 10 + phase) * 0.28 * env + (waveIdx - 1) * 0.055,
-        c: waveIdx === 1 ? 1 : 0
+        x: bxNorm * 1.5,
+        y: yFrac * barH,
+        c: (bIdx % 3 === 1) ? 1 : 0
       });
 
-      /* 02: Recovery — Intent convergence funnel (pulling dots to center) */
-      const fAngle = r1 * Math.PI * 2;
-      const fLayer = Math.pow(r2, 0.72);
+      /* 02: Recovery — Exact concentric target rings (intent bullseye locking into emerald core) */
+      const ringId = i % 5;
+      const ringAngle = (Math.floor(i / 5) / Math.ceil(COUNT / 5)) * Math.PI * 2;
+      const radii = [0.09, 0.22, 0.36, 0.52, 0.68];
       shapes[2].push({
-        x: Math.cos(fAngle) * (0.08 + fLayer * 0.72),
-        y: Math.sin(fAngle) * (0.06 + fLayer * 0.55) + (fLayer > 0.7 ? (r1 - 0.5) * 0.1 : 0),
-        c: fLayer < 0.36 ? 1 : 0
+        x: Math.cos(ringAngle) * radii[ringId],
+        y: Math.sin(ringAngle) * radii[ringId],
+        c: ringId <= 1 ? 1 : 0
       });
 
-      /* 03: Support — 95% crisp emerald flow / 5% steady white human nodes */
-      const col = i % 26;
-      const row = Math.floor(i / 26);
-      const gx = (col / 25 - 0.5) * 1.38;
-      const gy = (row / Math.ceil(COUNT / 26) - 0.5) * 0.82;
+      /* 03: Support — Razor-clean 95% emerald matrix + separated 5% white human escalation top row */
       const isHuman = (i % 20) === 0;
-      shapes[3].push({
-        x: gx,
-        y: isHuman ? -0.58 + (r1 - 0.5) * 0.08 : gy + Math.sin(gx * 4) * 0.06,
-        c: isHuman ? 0 : 1
-      });
-
-      /* 04: Ad Guard — Size-curve bar chart with depleted core sizes */
-      const bar = i % 10;
-      const bx = (bar / 9 - 0.5) * 1.35;
-      const depleted = bar === 4 || bar === 5 || bar === 6;
-      const maxH = depleted ? 0.1 : 0.4 + Math.sin(bar * 0.55) * 0.25;
-      shapes[4].push({
-        x: bx + (r1 - 0.5) * 0.075,
-        y: 0.42 - r2 * maxH,
-        c: depleted ? 1 : 0
-      });
-
-      /* 05: Freight Audit — 3D undulating cross-section terrain wave (Of/Horse vibe!) */
-      const tx = ((i % 34) / 33 - 0.5) * 1.55;
-      const tz = (Math.floor(i / 34) / Math.ceil(COUNT / 34) - 0.5) * 0.9;
-      const ridge = Math.sin(tx * 4.2) * Math.cos(tz * 3.8) * 0.28 + Math.sin(tx * 1.8 + tz * 2.5) * 0.12;
-      shapes[5].push({
-        x: tx * (1 - tz * 0.18),
-        y: tz * 0.58 - ridge,
-        c: ridge > 0.05 ? 1 : 0
-      });
-
-      /* 06: Return Shield — Orbital quarantine ring holding inventory + PO branch */
-      const ringA = u * Math.PI * 2;
-      const onBranch = i % 6 === 0;
-      shapes[6].push(onBranch
-        ? { x: 0.42 + (r1 * 0.45), y: -0.04 + (r2 - 0.5) * 0.08, c: 1 }
-        : {
-            x: Math.cos(ringA) * (0.42 + (r1 - 0.5) * 0.1),
-            y: Math.sin(ringA) * (0.42 + (r2 - 0.5) * 0.1),
-            c: i % 3 === 0 ? 1 : 0
-          });
-
-      /* 07: Invoice Check — Architectural document grid with rogue line split out */
-      const docCol = i % 22;
-      const docRow = Math.floor(i / 22);
-      const totalRows = Math.ceil(COUNT / 22);
-      const dy = (docRow / totalRows - 0.5) * 1.05;
-      const rogue = docRow >= Math.floor(totalRows * 0.62) && docRow <= Math.floor(totalRows * 0.72);
-      shapes[7].push({
-        x: (docCol / 21 - 0.5) * 0.92 + (rogue ? 0.26 : 0),
-        y: dy,
-        c: rogue ? 1 : 0
-      });
-
-      /* 08: One System — Razor-sharp giant TS particle monogram (matched cap/base) */
-      if (i < COUNT * 0.45) {
-        // Letter T: cap -0.38, base +0.38, centered around x = -0.38
-        const isTop = r1 < 0.38;
-        shapes[8].push({
-          x: isTop ? -0.66 + r2 * 0.56 : -0.45 + r2 * 0.14,
-          y: isTop ? -0.38 + (r1 / 0.38) * 0.14 : -0.25 + ((r1 - 0.38) / 0.62) * 0.63,
+      if (isHuman) {
+        const hCount = Math.ceil(COUNT / 20);
+        const hIdx = Math.floor(i / 20);
+        shapes[3].push({
+          x: (hIdx / Math.max(1, hCount - 1) - 0.5) * 1.18,
+          y: -0.52,
           c: 0
         });
       } else {
-        // Letter S: exact cap -0.38, exact base +0.38, centered around x = +0.38
-        const sT = rng(i * 3.17);
-        let sx = 0, sy = 0;
-        if (sT < 0.22) {
-          const p = sT / 0.22;
-          sx = 0.62 - p * 0.44; sy = -0.31;
-        } else if (sT < 0.46) {
-          const p = (sT - 0.22) / 0.24;
-          sx = 0.18 - Math.sin(p * Math.PI) * 0.055; sy = -0.31 + p * 0.31;
-        } else if (sT < 0.56) {
-          const p = (sT - 0.46) / 0.1;
-          sx = 0.18 + p * 0.42; sy = 0.0;
-        } else if (sT < 0.8) {
-          const p = (sT - 0.56) / 0.24;
-          sx = 0.6 + Math.sin(p * Math.PI) * 0.055; sy = p * 0.31;
-        } else {
-          const p = (sT - 0.8) / 0.2;
-          sx = 0.6 - p * 0.44; sy = 0.31;
-        }
-        shapes[8].push({
-          x: sx + (r1 - 0.5) * 0.09,
-          y: sy + (r2 - 0.5) * 0.09,
+        const col = i % 24;
+        const row = Math.floor(i / 24);
+        const totalRows = Math.ceil(COUNT / 24);
+        shapes[3].push({
+          x: (col / 23 - 0.5) * 1.32,
+          y: -0.26 + (row / Math.max(1, totalRows - 1)) * 0.72,
           c: 1
         });
       }
+
+      /* 04: Ad Guard — Exact vertical size-curve bars (US 9/10/11 depleted emerald) */
+      const sBars = 10;
+      const sb = i % sBars;
+      const sRow = Math.floor(i / sBars);
+      const sRows = Math.ceil(COUNT / sBars);
+      const depleted = sb === 4 || sb === 5 || sb === 6;
+      const hLimit = depleted ? 0.09 : (0.3 + Math.sin((sb / 9) * Math.PI) * 0.48);
+      shapes[4].push({
+        x: (sb / 9 - 0.5) * 1.44 + ((sRow % 3) - 1) * 0.022,
+        y: 0.42 - (sRow / Math.max(1, sRows - 1)) * hLimit,
+        c: depleted ? 1 : 0
+      });
+
+      /* 05: Freight Audit — Exact perspective wireframe cross-section grid */
+      const gxCols = 28;
+      const gxRows = Math.ceil(COUNT / gxCols);
+      const tc = i % gxCols;
+      const tr = Math.floor(i / gxCols);
+      const xn = tc / (gxCols - 1) - 0.5;
+      const zn = tr / Math.max(1, gxRows - 1) - 0.5;
+      const waveH = Math.sin(xn * 6.5) * Math.cos(zn * 4.2) * 0.24;
+      shapes[5].push({
+        x: xn * 1.56 * (1 - zn * 0.22),
+        y: zn * 0.56 - waveH,
+        c: waveH > 0.04 ? 1 : 0
+      });
+
+      /* 06: Return Shield — Clean double orbital quarantine ring + emerald PO hold line */
+      if (i % 7 === 0) {
+        const bPos = Math.floor(i / 7) / Math.ceil(COUNT / 7);
+        shapes[6].push({ x: 0.44 + bPos * 0.46, y: 0, c: 1 });
+      } else {
+        const isOuter = i % 2 === 0;
+        const rad = isOuter ? 0.44 : 0.30;
+        const ang = u * Math.PI * 2;
+        shapes[6].push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, c: isOuter ? 0 : 1 });
+      }
+
+      /* 07: Invoice Check — Exact rectangular document rows + slid-out rogue emerald row */
+      const docCols = 22;
+      const dRows = Math.ceil(COUNT / docCols);
+      const dc = i % docCols;
+      const dr = Math.floor(i / docCols);
+      const rogue = dr === Math.floor(dRows * 0.65) || dr === Math.floor(dRows * 0.65) + 1;
+      shapes[7].push({
+        x: (dc / (docCols - 1) - 0.5) * 0.92 + (rogue ? 0.30 : 0),
+        y: (dr / Math.max(1, dRows - 1) - 0.5) * 0.98,
+        c: rogue ? 1 : 0
+      });
+
+      /* 08: Exact TS monogram sampled directly from ts-logo-final.svg */
+      shapes[8].push(sampleTS(i, COUNT));
+      void r1;
     }
 
     const pos = shapes[0].map((p) => ({ x: p.x, y: p.y, c: p.c }));
@@ -180,25 +217,34 @@
       ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, w, h);
 
-      /* Ultra-subtle horizon & depth lines */
+      /* Hairline architectural vertical guides */
       ctx.strokeStyle = "rgba(16, 185, 129, 0.045)";
-      ctx.lineWidth = 1;
+      ctx.lineWidth = isMob() ? 0.7 : 1;
       const step = isMob() ? 72 : 96;
       for (let x = 0; x < w; x += step) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
       }
 
       if (isCinemaPage) {
-        smoothProgress += (scrollProgress - smoothProgress) * (reduced ? 1 : 0.085);
+        smoothProgress += (scrollProgress - smoothProgress) * (reduced ? 1 : 0.18);
         const f = smoothProgress * (TOTAL_CHAPTERS - 1);
         const a = Math.min(TOTAL_CHAPTERS - 1, Math.floor(f));
         const b = Math.min(TOTAL_CHAPTERS - 1, a + 1);
         const mix = f - a;
         const ease = mix * mix * (3 - 2 * mix);
 
-        const cx = isMob() ? w * 0.5 : w * 0.65;
+        const cx = isMob() ? w * 0.5 : w * 0.66;
         const cy = isMob() ? h * 0.28 : h * 0.50;
-        const scale = isMob() ? Math.min(w, h) * 0.38 : Math.min(w * 0.34, h * 0.52);
+        const scale = isMob() ? Math.min(w, h) * 0.39 : Math.min(w * 0.35, h * 0.54);
+
+        /* Subtle clean ring guide behind Chapter 00 & 06 */
+        if (Math.abs(f - 0) < 0.6) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.08 * (1 - f)).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, scale * 0.56, scale * 0.44, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
 
         for (let i = 0; i < COUNT; i++) {
           const pa = shapes[a][i], pb = shapes[b][i];
@@ -206,57 +252,63 @@
           const ty = pa.y + (pb.y - pa.y) * ease;
           const tc = pa.c + (pb.c - pa.c) * ease;
 
-          const wobbleX = Math.sin(t * 0.9 + i * 0.17) * 0.014;
-          const wobbleY = Math.cos(t * 0.75 + i * 0.19) * 0.014;
-          const parX = (mx - 0.5) * 0.06;
-          const parY = (my - 0.5) * 0.06;
+          const wobbleX = Math.sin(t * 0.8 + i * 0.15) * 0.005;
+          const wobbleY = Math.cos(t * 0.7 + i * 0.17) * 0.005;
+          const parX = (mx - 0.5) * 0.045;
+          const parY = (my - 0.5) * 0.045;
 
-          pos[i].x += (tx + wobbleX + parX - pos[i].x) * (reduced ? 1 : 0.12);
-          pos[i].y += (ty + wobbleY + parY - pos[i].y) * (reduced ? 1 : 0.12);
+          pos[i].x += (tx + wobbleX + parX - pos[i].x) * (reduced ? 1 : 0.22);
+          pos[i].y += (ty + wobbleY + parY - pos[i].y) * (reduced ? 1 : 0.22);
 
           const sx = Math.round((cx + pos[i].x * scale) * 2) / 2;
           const sy = Math.round((cy + pos[i].y * scale) * 2) / 2;
-          const sz = isMob() ? (i % 7 === 0 ? 2.1 : 1.35) : (i % 7 === 0 ? 2.5 : 1.55);
+          const sz = isMob() ? (i % 7 === 0 ? 1.9 : 1.3) : (i % 7 === 0 ? 2.4 : 1.55);
 
           ctx.beginPath();
           ctx.arc(sx, sy, sz, 0, Math.PI * 2);
           if (tc > 0.5) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${(0.58 + Math.sin(t * 1.4 + i) * 0.24).toFixed(2)})`;
+            ctx.fillStyle = `rgba(16, 185, 129, ${(0.72 + Math.sin(t * 1.4 + i) * 0.18).toFixed(2)})`;
           } else {
-            ctx.fillStyle = `rgba(255, 255, 255, ${(0.52 + Math.cos(t * 1.2 + i) * 0.2).toFixed(2)})`;
+            ctx.fillStyle = `rgba(255, 255, 255, ${(0.66 + Math.cos(t * 1.2 + i) * 0.16).toFixed(2)})`;
           }
           ctx.fill();
         }
 
-        /* Faint emerald connective filaments across 16 key samples */
+        /* Crisp parallel wireframe lines on Chapter 05 (Freight Audit terrain) */
         if (b === 5 || a === 5) {
-          ctx.strokeStyle = "rgba(16, 185, 129, 0.12)";
-          ctx.lineWidth = 1;
-          for (let i = 0; i < COUNT - 1; i += 2) {
-            if (i % 34 === 33) continue;
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.16)";
+          ctx.lineWidth = isMob() ? 0.75 : 1;
+          for (let i = 0; i < COUNT - 1; i++) {
+            if (i % 28 === 27) continue;
             const x1 = cx + pos[i].x * scale, y1 = cy + pos[i].y * scale;
             const x2 = cx + pos[i + 1].x * scale, y2 = cy + pos[i + 1].y * scale;
-            if (Math.abs(x2 - x1) < 60 && Math.abs(y2 - y1) < 60) {
+            if (Math.hypot(x2 - x1, y2 - y1) < 70) {
               ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
             }
           }
         }
       } else {
-        /* Subpage calm ambient emerald/white topographic lines on pure black */
-        const lines = isMob() ? 8 : 13;
-        const stepX = 24;
-        for (let i = 0; i < lines; i++) {
-          const baseY = (i / (lines - 1)) * h;
+        /* Subpages: Giant crisp TS particle monogram breathing cleanly in the background! */
+        const cx = isMob() ? w * 0.5 : w * 0.62;
+        const cy = h * 0.52;
+        const scale = isMob() ? Math.min(w, h) * 0.42 : Math.min(w * 0.36, h * 0.58);
+        const parX = (mx - 0.5) * 0.05;
+        const parY = (my - 0.5) * 0.05;
+
+        for (let i = 0; i < COUNT; i++) {
+          const pt = shapes[8][i];
+          const wx = Math.sin(t * 0.65 + i * 0.13) * 0.004;
+          const wy = Math.cos(t * 0.55 + i * 0.15) * 0.004;
+          const sx = Math.round((cx + (pt.x + wx + parX) * scale) * 2) / 2;
+          const sy = Math.round((cy + (pt.y + wy + parY) * scale) * 2) / 2;
+          const sz = isMob() ? 1.3 : 1.5;
+
           ctx.beginPath();
-          for (let x = 0; x <= w + stepX; x += stepX) {
-            const xn = x / Math.max(1, w);
-            const y = baseY + Math.sin(xn * 4 + t * 0.45 + i * 0.4) * 26 + (my - 0.5) * 18;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = i % 3 === 0 ? "rgba(255,255,255,0.06)" : "rgba(16,185,129,0.11)";
-          ctx.lineWidth = isMob() ? 0.85 : 1;
-          ctx.stroke();
+          ctx.arc(sx, sy, sz, 0, Math.PI * 2);
+          ctx.fillStyle = pt.c > 0.5
+            ? `rgba(16, 185, 129, ${(0.28 + Math.sin(t + i * 0.3) * 0.07).toFixed(2)})`
+            : `rgba(255, 255, 255, ${(0.20 + Math.cos(t + i * 0.3) * 0.06).toFixed(2)})`;
+          ctx.fill();
         }
       }
 
