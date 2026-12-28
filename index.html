@@ -3,521 +3,346 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tailor Systems | Seven Agents. One System.</title>
-  <meta name="description" content="TS@1 installs seven coordinated AI agents across sales, support, and margin protection for US, UK, and European D2C brands. Interactive 7-dot presentation.">
+  <title>Tailor Systems | Seven Dots. One System.</title>
+  <meta name="description" content="TS@1 installs seven coordinated AI agents across sales, support, and margin protection for US, UK, and European D2C brands. Scroll the interactive 7-dot presentation on pure black.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Tailor Systems — Seven agents. One system.">
-  <meta property="og:description" content="Scroll the 7-dot TS@1 presentation. More sales. Protected margin. For US, UK, and EU D2C brands.">
+  <meta property="og:title" content="Tailor Systems — Seven dots. One system.">
+  <meta property="og:description" content="Pure-black scrollytelling overview of TS@1. More sales. Protected margin. US, UK & EU D2C.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tailorsystem.work.gd/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' fill='%23000000'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%23FFFFFF'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%23FFFFFF'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2310B981' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site.css?v=5">
+  <link rel="stylesheet" href="./cinema.css?v=6">
 </head>
 <body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+  <canvas id="cinemaCanvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="header-bar">
-      <a class="brand" href="./index.html" aria-label="Tailor Systems home">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
-          <g transform="translate(-3,0)">
-            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
-            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
-            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
-          </g>
-        </svg>
-        <span>Tailor Systems</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a class="is-active" href="./index.html">Home</a>
-        <a href="./system.html">System</a>
-        <a href="./lab.html">Lab</a>
-        <a href="./exposure.html">Exposure</a>
-        <a href="./about.html">About</a>
-      </nav>
-      <div class="header-actions">
-        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
-        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <span></span><span></span>
-        </button>
-      </div>
+  <!-- Minimal top chrome: TS Logo | 7-Dot Timeline | Chapter # + Menu -->
+  <header class="top-chrome">
+    <a class="brand" href="./index.html" aria-label="Tailor Systems home">
+      <svg width="26" height="26" viewBox="0 0 256 256" aria-hidden="true">
+        <g transform="translate(-3,0)">
+          <rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/>
+          <rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/>
+          <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/>
+        </g>
+      </svg>
+      <span>TS@1</span>
+    </a>
+
+    <nav class="chapter-rail" aria-label="7-dot presentation chapters">
+      <div class="chapter-rail-fill" id="railFill"></div>
+      <button class="rail-dot is-active" data-wave="front" data-label="Intro" type="button" aria-label="Intro"></button>
+      <button class="rail-dot" data-wave="front" data-label="Concierge" type="button" aria-label="Dot 01 Concierge"></button>
+      <button class="rail-dot" data-wave="front" data-label="Recovery" type="button" aria-label="Dot 02 Recovery"></button>
+      <button class="rail-dot" data-wave="front" data-label="Support" type="button" aria-label="Dot 03 Support"></button>
+      <button class="rail-dot" data-wave="back" data-label="Ad Guard" type="button" aria-label="Dot 04 Ad Guard"></button>
+      <button class="rail-dot" data-wave="back" data-label="Freight" type="button" aria-label="Dot 05 Freight Audit"></button>
+      <button class="rail-dot" data-wave="back" data-label="Returns" type="button" aria-label="Dot 06 Return Shield"></button>
+      <button class="rail-dot" data-wave="back" data-label="Invoice" type="button" aria-label="Dot 07 Invoice Check"></button>
+      <button class="rail-dot" data-wave="back" data-label="TS@1" type="button" aria-label="All 7 connected"></button>
+    </nav>
+
+    <div class="top-right">
+      <span class="chapter-num" id="chapterNum">00</span>
+      <a class="pill-cta hide-sm" href="./contact.html">Private look</a>
+      <button id="menuOpen" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
-    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
-    <a class="is-active" href="./index.html">Home</a>
-    <a href="./system.html">System</a>
-    <a href="./lab.html">Lab</a>
-    <a href="./exposure.html">Exposure</a>
-    <a href="./about.html">About</a>
-    <a href="./contact.html">Private look</a>
+  <nav id="menuOverlay" class="menu-overlay" aria-label="Site navigation">
+    <button id="menuClose" class="menu-close" type="button" aria-label="Close menu">&times;</button>
+    <div class="menu-links">
+      <a class="is-active" href="./index.html"><span class="mono">00</span>Home &amp; 7-Dot Film</a>
+      <a href="./system.html"><span class="mono">01</span>System Architecture</a>
+      <a href="./lab.html"><span class="mono">02</span>Interactive Lab</a>
+      <a href="./exposure.html"><span class="mono">03</span>Exposure Calculator</a>
+      <a href="./about.html"><span class="mono">04</span>About &amp; Posture</a>
+      <a href="./contact.html"><span class="mono">05</span>Private Look</a>
+    </div>
+    <div class="menu-meta">
+      <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
+      <span>US, UK &amp; Europe D2C</span>
+      <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X</a>
+    </div>
   </nav>
 
-  <main id="main">
-    <!-- HERO: Living animated black background + crisp white keynote card -->
-    <section class="hero-stage">
-      <div class="container hero-layout">
-        <div data-reveal class="is-in">
-          <div class="eyebrow">
-            <span class="live-orb" aria-hidden="true"></span>
-            <span>TS@1 · US, UK &amp; Europe D2C</span>
-          </div>
-          <h1 class="hero-title">Seven dots.<br><span class="accent">One system.</span></h1>
-          <p class="hero-lead">
-            More sales on the front end. Protected margin on the back end. Scroll slowly below to walk through our interactive 7-dot presentation — or jump straight into any page.
-          </p>
-          <div class="hero-cta-row">
-            <a class="btn btn-white" href="#pptDeck">Start the deck</a>
-            <a class="btn btn-outline-light" href="./contact.html">Request a private look</a>
-          </div>
-          <div class="scroll-cue">
-            <span class="scroll-mouse" aria-hidden="true"></span>
-            <span>Slow scroll to open each dot</span>
-          </div>
-        </div>
+  <main>
+    <!-- 9-CHAPTER PURE-BLACK SCROLLYTELLING FILM (Morphing dot-matrix sculptures behind!) -->
+    <section class="cinema-track" id="cinemaTrack" aria-label="Interactive 7-dot presentation">
+      <div class="cinema-stage">
 
-        <aside class="hero-white-card" data-reveal data-reveal-delay="1" aria-label="Seven named TS@1 dots">
-          <div class="hwc-top">
-            <div class="hwc-brand">
-              <svg width="26" height="26" viewBox="0 0 256 256" aria-hidden="true">
-                <g transform="translate(-3,0)">
-                  <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
-                  <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
-                  <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
-                </g>
-              </svg>
-              <span>TS@1 Deck Map</span>
-            </div>
-            <span class="pill-emerald">2 Waves</span>
-          </div>
-
-          <div class="dot-roster">
-            <a class="roster-item" href="./system.html#dot1"><span class="dot-chip is-black"></span>Concierge<span class="mono">01</span></a>
-            <a class="roster-item" href="./system.html#dot2"><span class="dot-chip is-black"></span>Recovery<span class="mono">02</span></a>
-            <a class="roster-item" href="./system.html#dot3"><span class="dot-chip is-black"></span>Support<span class="mono">03</span></a>
-            <a class="roster-item" href="./system.html#dot4"><span class="dot-chip is-emerald"></span>Ad Guard<span class="mono">04</span></a>
-            <a class="roster-item" href="./system.html#dot5"><span class="dot-chip is-emerald"></span>Freight Audit<span class="mono">05</span></a>
-            <a class="roster-item" href="./system.html#dot6"><span class="dot-chip is-emerald"></span>Return Shield<span class="mono">06</span></a>
-            <a class="roster-item" href="./system.html#dot7" style="grid-column: 1 / -1;"><span class="dot-chip is-emerald"></span>Invoice Check — pre-wire PDF &amp; tooling audit<span class="mono">07</span></a>
-          </div>
-
-          <div class="hwc-stats">
-            <div class="hwc-stat"><strong data-count="7">7</strong><span>named agents</span></div>
-            <div class="hwc-stat"><strong data-count="95" data-suffix="%">95%</strong><span>automated flow</span></div>
-            <div class="hwc-stat"><strong>6–12%</strong><span>unaudited drag</span></div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- SCROLLYTELLING PPT INSIDE THE WEBSITE -->
-    <section id="pptDeck" class="ppt-section" aria-label="Interactive 7-dot scroll presentation">
-      <div class="ppt-track" id="pptTrack">
-        <div class="ppt-sticky">
-          <div class="ppt-shell" id="pptShell">
-            <div class="ppt-chrome">
-              <div class="ppt-chrome-left">
-                <span class="ppt-badge">TS@1 DECK</span>
-                <span class="ppt-slide-label" id="pptSlideLabel">00 / 08 — Seven Dots, One System</span>
-              </div>
-              <div class="ppt-chrome-right">
-                <button id="pptPrev" class="ppt-ctrl" type="button" aria-label="Previous slide">&larr;</button>
-                <button id="pptNext" class="ppt-ctrl" type="button" aria-label="Next slide">&rarr;</button>
-                <button id="pptFullscreen" class="ppt-ctrl" type="button">Present</button>
-              </div>
-            </div>
-
-            <div class="ppt-stage">
-              <!-- Slide 00: Intro -->
-              <article class="ppt-slide is-center is-active" data-title="00 / 08 — Overview">
-                <div>
-                  <div class="orbit-wrap" aria-hidden="true">
-                    <span class="orbit-dot is-white"></span>
-                    <span class="orbit-dot is-white"></span>
-                    <span class="orbit-dot is-white"></span>
-                    <span class="dot-gap"></span>
-                    <span class="orbit-dot is-emerald"></span>
-                    <span class="orbit-dot is-emerald"></span>
-                    <span class="orbit-dot is-emerald"></span>
-                    <span class="orbit-dot is-emerald"></span>
-                  </div>
-                  <h2 class="ppt-title">Three sell. Four protect.<br><span class="dot-accent">Seven act as one.</span></h2>
-                  <p class="ppt-desc" style="margin-inline: auto;">
-                    Every dot represents one specialized agent installed around your existing Shopify stack. Keep scrolling to inspect Dot 01 through Dot 07 — or click any dot on the rail below.
-                  </p>
-                  <div style="margin-top: 24px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                    <span class="pill-black">Wave 1 · Dots 01–03 (Front Office)</span>
-                    <span class="pill-emerald">Wave 2 · Dots 04–07 (Back Office)</span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 01: Dot 1 Concierge -->
-              <article class="ppt-slide" data-title="01 / 08 — Dot 01: Concierge">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-front"></span>
-                    <span class="ppt-kicker">DOT 01 · WAVE 1 · FRONT OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Concierge<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Voice and text shopping guide plugged straight into live catalog inventory. Buyers ask in plain language — or send a voice note — and get exact stock-matched picks and styling pairs in seconds.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>UK &amp; EU: WhatsApp voice + chat shopping</li>
-                    <li>US: IG DM, web chat, SMS &amp; email guidance</li>
-                    <li>Zero dead links — checks real size availability first</li>
-                  </ul>
-                </div>
-                <div class="mock-frame">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>whatsapp-concierge.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="chat-bubble is-user"><span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>“Looking for low-top sneakers around $140, size US 10.”</div>
-                    <div class="chat-bubble is-agent">Got 3 pairs in stock in US 10 right now. Top match: Slate Runner Low ($135) — want pants that pair cleanly with it?</div>
-                    <div class="mock-row is-highlight"><span>Slate Runner Low · US 10</span><span class="mono">$135 · In stock</span></div>
-                    <div class="mock-row"><span>Suggested pairing · Charcoal Trouser</span><span class="mono">+$88</span></div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 02: Dot 2 Recovery -->
-              <article class="ppt-slide" data-title="02 / 08 — Dot 02: Recovery">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-front"></span>
-                    <span class="ppt-kicker">DOT 02 · WAVE 1 · FRONT OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Recovery<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Intent-led cart recovery that pauses immediately when a buyer replies. Reads browsing signals and follows up like your sharpest stylist instead of blasting blanket 15%-off codes.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>4 internal roles coordinate pause, intent, copy &amp; handoff</li>
-                    <li>Protects gross margin by holding back unnecessary discounts</li>
-                    <li>Opted-in WhatsApp recovery typically sits at 5–15% (vs 1–3% email)</li>
-                  </ul>
-                </div>
-                <div class="mock-frame">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>cart-intent-score.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-row"><span>Session dwell · Obsidian Overshirt</span><span class="mono">6m 14s</span></div>
-                    <div>
-                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>Buying intent score</span><strong class="mono txt-emerald">9.1 / 10</strong></div>
-                      <div class="mock-meter"><span style="width:91%"></span></div>
-                    </div>
-                    <div class="chat-bubble is-agent">Saw you checking the Obsidian Overshirt in L — only 2 pieces left before next month's restock. Want me to hold it for 20 minutes?</div>
-                    <span class="mock-note">Gatekeeper status: paused on human reply · 0% discount burned</span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 03: Dot 3 Support -->
-              <article class="ppt-slide" data-title="03 / 08 — Dot 03: Support">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-front"></span>
-                    <span class="ppt-kicker">DOT 03 · WAVE 1 · FRONT OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Support<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Connected straight to real order status, tracking, sizing, and exchange policies. Handles routine tickets fast while keeping VIP, dispute, and sensitive conversations with humans.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>Public benchmark: Klarna reported $39M savings &amp; ~69% chats in year one</li>
-                    <li>2025 industry lesson: hybrid AI + human beats over-automation</li>
-                    <li>Clean handoff summaries — buyers never repeat themselves</li>
-                  </ul>
-                </div>
-                <div class="mock-frame is-dark">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>hybrid-queue.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-row"><span>#88412 · Where is my parcel?</span><span class="mono txt-emerald-live">Resolved · 4s</span></div>
-                    <div class="mock-row"><span>#88419 · Swap UK 8 to UK 9</span><span class="mono txt-emerald-live">Resolved · 11s</span></div>
-                    <div class="mock-row"><span>#88424 · Damaged box · VIP</span><span class="mono">Human queue</span></div>
-                    <div class="mock-row"><span>#88430 · Sizing question</span><span class="mono txt-emerald-live">Resolved · 3s</span></div>
-                    <span class="mock-note">95% routine handled autonomously · 5% kept human</span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 04: Dot 4 Ad Guard -->
-              <article class="ppt-slide" data-title="04 / 08 — Dot 04: Ad Guard">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-back"></span>
-                    <span class="ppt-kicker">DOT 04 · WAVE 2 · BACK OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Ad Guard<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Watches active paid ad campaigns against live size-curve stock. When best-selling sizes sell out silently, Ad Guard flags the leak before more media budget burns into dead clicks.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>Monitors core sizes across footwear &amp; apparel SKUs</li>
-                    <li>Alerts media buyers with exact SKU &amp; spend exposure</li>
-                    <li>Read-only start — your team approves every pause</li>
-                  </ul>
-                </div>
-                <div class="mock-frame">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>ad-size-guard.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-row is-highlight"><span>Meta · Court Sneaker Drop</span><span class="mono">3 core sizes out</span></div>
-                    <div class="mock-row"><span>Size US 9 / 10 / 11 stock</span><span class="mono">0 · 1 · 0 units</span></div>
-                    <div class="mock-row"><span>Est. daily spend exposed</span><span class="mono">$1,420 / day</span></div>
-                    <div class="mock-row"><span>Recommended action</span><span class="mono txt-emerald">Pause or swap SKU</span></div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 05: Dot 5 Freight Audit -->
-              <article class="ppt-slide" data-title="05 / 08 — Dot 05: Freight Audit">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-back"></span>
-                    <span class="ppt-kicker">DOT 05 · WAVE 2 · BACK OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Freight Audit<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Cross-checks every carrier and 3PL billing line against parcel spec sheets inside active dispute windows — assembling clean, timestamped credit-memo packets without upsetting fulfillment partners.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>Catches dimensional-weight drift and unexpected surcharges</li>
-                    <li>Built strictly around 14-day dispute deadlines</li>
-                    <li>Evidence packets ready for finance sign-off</li>
-                  </ul>
-                </div>
-                <div class="mock-frame">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>carrier-audit.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-row"><span>Billed tier · Box M (EU lane)</span><span class="mono">4.2 kg dim</span></div>
-                    <div class="mock-row"><span>Catalog master spec</span><span class="mono">2.8 kg dim</span></div>
-                    <div class="mock-row is-highlight"><span>182 parcels flagged in window</span><span class="mono">+$3,840 credit</span></div>
-                    <span class="mock-note">Dispute window closes in 6 days · Packet staged</span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 06: Dot 6 Return Shield -->
-              <article class="ppt-slide" data-title="06 / 08 — Dot 06: Return Shield">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-back"></span>
-                    <span class="ppt-kicker">DOT 06 · WAVE 2 · BACK OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Return Shield<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Tracks returned inventory sitting inside warehouse inspection queues before ops teams reorder fresh stock they already own. Prevents trapped cash and duplicate supplier purchase orders.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>Surfaces stalled quarantine dwell times early</li>
-                    <li>Flags pending POs overlapping with sellable returns</li>
-                    <li>Protects working capital across seasonal drops</li>
-                  </ul>
-                </div>
-                <div class="mock-frame is-dark">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>return-quarantine.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-row"><span>Bin Q-14 · Fleece Hoodie (L)</span><span class="mono">142 units · 11d</span></div>
-                    <div class="mock-row"><span>Draft PO #4419 waiting</span><span class="mono">300 units</span></div>
-                    <div class="mock-row"><span>Action flagged</span><span class="mono txt-emerald-live">Hold duplicate PO</span></div>
-                    <span class="mock-note">Frees working capital before factory deposit</span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 07: Dot 7 Invoice Check -->
-              <article class="ppt-slide" data-title="07 / 08 — Dot 07: Invoice Check">
-                <div>
-                  <div class="ppt-dot-header">
-                    <span class="ppt-dot-orb is-back"></span>
-                    <span class="ppt-kicker">DOT 07 · WAVE 2 · BACK OFFICE</span>
-                  </div>
-                  <h2 class="ppt-title">Invoice Check<span class="dot-accent">.</span></h2>
-                  <p class="ppt-desc">
-                    Reads incoming factory, freight, and packaging PDFs against agreed terms before wires clear. Deterministic rules verify every dollar; models only extract the clauses.
-                  </p>
-                  <ul class="ppt-points">
-                    <li>Catches expired mold/tooling fees and silent unit-cost creep</li>
-                    <li>Hard math verification — never trusts AI arithmetic</li>
-                    <li>Flags exceptions right before finance approves payment</li>
-                  </ul>
-                </div>
-                <div class="mock-frame">
-                  <div class="mock-bar">
-                    <span class="mock-lights"><i></i><i></i><i></i></span>
-                    <span>invoice-verify.preview</span>
-                    <span class="mock-tag">Illustrative</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-row"><span>Production (38.4k units)</span><span class="mono">$211,200</span></div>
-                    <div class="mock-row"><span>Cartons &amp; inserts</span><span class="mono">$19,840</span></div>
-                    <div class="mock-row is-highlight"><span>Expired tooling fee flagged</span><span class="mono">Hold $16,128</span></div>
-                    <div class="mock-row"><span>Verified wire total</span><strong class="mono txt-emerald">$231,040</strong></div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 08: All 7 Connected -->
-              <article class="ppt-slide is-center" data-title="08 / 08 — One System (TS@1)">
-                <div>
-                  <div style="margin-bottom: 18px;">
-                    <svg width="76" height="76" viewBox="0 0 256 256" aria-hidden="true">
-                      <g transform="translate(-3,0)">
-                        <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
-                        <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
-                        <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
-                      </g>
-                    </svg>
-                  </div>
-                  <h2 class="ppt-title">All 7 dots locked in<br><span class="dot-accent">one private layer.</span></h2>
-                  <p class="ppt-desc" style="margin-inline: auto;">
-                    Wave 1 deploys in Weeks 1–2 around your sales and support channels. Wave 2 installs in Days 30–60 across ads, freight, returns, and supplier invoices — with zero tool replacement.
-                  </p>
-                  <div style="margin-top: 26px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                    <a class="btn btn-emerald" href="./contact.html">Request a private look</a>
-                    <a class="btn btn-outline-dark" href="./lab.html">Test the interactive lab</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div class="ppt-rail">
-              <div class="ppt-progress-line" id="pptProgressLine"></div>
-              <div class="ppt-dots-nav" role="navigation" aria-label="Presentation slides">
-                <button class="ppt-step-btn is-active" data-wave="front" type="button"><span class="mini-dot"></span>00<span class="lbl">&nbsp;Intro</span></button>
-                <button class="ppt-step-btn" data-wave="front" type="button"><span class="mini-dot"></span>01<span class="lbl">&nbsp;Concierge</span></button>
-                <button class="ppt-step-btn" data-wave="front" type="button"><span class="mini-dot"></span>02<span class="lbl">&nbsp;Recovery</span></button>
-                <button class="ppt-step-btn" data-wave="front" type="button"><span class="mini-dot"></span>03<span class="lbl">&nbsp;Support</span></button>
-                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>04<span class="lbl">&nbsp;Ad Guard</span></button>
-                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>05<span class="lbl">&nbsp;Freight</span></button>
-                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>06<span class="lbl">&nbsp;Returns</span></button>
-                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>07<span class="lbl">&nbsp;Invoice</span></button>
-                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>08<span class="lbl">&nbsp;TS@1</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPLORE ALL PAGES (White Theme Card) -->
-    <section class="band">
-      <div class="band-white-wrap" data-reveal>
-        <div class="band-head">
-          <div>
-            <h2>Explore the full system</h2>
-            <p class="txt-muted">Five more dedicated pages covering architecture, interactive proof, financial exposure, our operating posture, and private onboarding.</p>
-          </div>
-          <a class="btn btn-emerald" href="./system.html">Open System page</a>
-        </div>
-        <div class="grid-3">
-          <a class="card" href="./system.html" data-spotlight>
-            <span class="mono txt-emerald">01 · ARCHITECTURE</span>
-            <h3>System</h3>
-            <p>Deep view of all 7 named dots and the interactive Shopify, Meta, 3PL, and PDF connection hub.</p>
-            <span class="card-link-arrow">Explore System &rarr;</span>
-          </a>
-          <a class="card" href="./lab.html" data-spotlight>
-            <span class="mono txt-emerald">02 · SANDBOX</span>
-            <h3>Interactive Lab</h3>
-            <p>Scrub a 60-day order trace, wipe a supplier invoice diff, and compare cart recovery tones live.</p>
-            <span class="card-link-arrow">Open Lab &rarr;</span>
-          </a>
-          <a class="card" href="./exposure.html" data-spotlight>
-            <span class="mono txt-emerald">03 · BENCHMARKS</span>
-            <h3>Exposure</h3>
-            <p>USD, GBP, and EUR leakage estimator, 2026 duty &amp; margin pressures, and 2-wave rollout plan.</p>
-            <span class="card-link-arrow">Check Exposure &rarr;</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Emerald Impact Band -->
-      <div class="band-emerald-wrap" data-reveal>
-        <div class="grid-2" style="align-items: center;">
-          <div>
-            <h2 style="color: #fff;">Built for brands that view margin as an investment.</h2>
-            <p style="color: rgba(255,255,255,0.88); margin-top: 14px; max-width: 48ch;">
-              We work strictly with independent US, UK, and European footwear, apparel, and D2C brands running Shopify or Shopify Plus. Read-only start, zero disruption.
+        <!-- 00: INTRO -->
+        <article class="chapter is-active" data-name="Intro">
+          <div class="ch-copy">
+            <span class="ch-kicker is-front">Tailor Systems · US, UK &amp; Europe</span>
+            <h1 class="ch-title">
+              <span class="line">Seven dots.</span>
+              <span class="line emerald">One system.</span>
+            </h1>
+            <p class="ch-desc">
+              More sales on the front end. Protected margin on the back end. Built privately around your existing Shopify stack — scroll slowly to watch each dot form.
             </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Wave 1 · White</span><strong>Dots 01–03</strong></div>
+              <div class="sig-item"><span>Wave 2 · Emerald</span><strong class="emerald">Dots 04–07</strong></div>
+              <div class="sig-item"><span>Unaudited Drag</span><strong class="emerald">6–12% / yr</strong></div>
+            </div>
+            <div class="ch-actions">
+              <a class="pill-cta is-emerald" href="./contact.html">Request a private look</a>
+              <a class="pill-cta" href="./lab.html">Open interactive lab</a>
+            </div>
           </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
-            <a class="btn btn-white" href="./contact.html">Request a private look</a>
-            <a class="btn btn-outline-light" href="./about.html">How we work</a>
+          <div class="ch-hud">
+            <strong>Live Formation</strong>
+            7 orbital clusters · 3 white front-office + 4 emerald back-office agents
           </div>
+        </article>
+
+        <!-- 01: DOT 01 CONCIERGE -->
+        <article class="chapter" data-name="Concierge">
+          <div class="ch-copy">
+            <span class="ch-kicker is-front">Dot 01 · Wave 1 · Front Office</span>
+            <h2 class="ch-title"><span class="line">Concierge<span class="emerald">.</span></span></h2>
+            <p class="ch-desc">
+              Voice and chat shopping guide plugged straight into live size-curve inventory. Buyers speak naturally and get stock-matched picks and styling pairs in seconds.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>UK &amp; EU</span><strong>WhatsApp Voice + Chat</strong></div>
+              <div class="sig-item"><span>US</span><strong>IG DM · SMS · Web</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            “Low-top sneaker, US 10” → Slate Runner Low ($135) · In stock · Trouser pair suggested
+          </div>
+        </article>
+
+        <!-- 02: DOT 02 RECOVERY -->
+        <article class="chapter" data-name="Recovery">
+          <div class="ch-copy">
+            <span class="ch-kicker is-front">Dot 02 · Wave 1 · Front Office</span>
+            <h2 class="ch-title"><span class="line">Recovery<span class="emerald">.</span></span></h2>
+            <p class="ch-desc">
+              Intent-led cart recovery that pauses immediately when a buyer replies. Reads browsing dwell and follows up like a human stylist instead of blasting 15%-off codes.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Internal Roles</span><strong>4 Coordinated</strong></div>
+              <div class="sig-item"><span>WhatsApp Band</span><strong class="emerald">5–15% (top 15–22%)</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            Intent score 9.1 / 10 · Paused on human reply · 0% margin discount burned
+          </div>
+        </article>
+
+        <!-- 03: DOT 03 SUPPORT -->
+        <article class="chapter" data-name="Support">
+          <div class="ch-copy">
+            <span class="ch-kicker is-front">Dot 03 · Wave 1 · Front Office</span>
+            <h2 class="ch-title"><span class="line">Support<span class="emerald">.</span></span></h2>
+            <p class="ch-desc">
+              Hybrid Tier-1 resolution tied directly to live tracking and exchange state. Routine questions finish in seconds while VIP and dispute tickets stay with humans.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Klarna Benchmark</span><strong>$39M · ~69% chats</strong></div>
+              <div class="sig-item"><span>Operating Split</span><strong class="emerald">95% Auto · 5% Human</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            Order lookup resolved 4s · Size swap 11s · Damaged VIP parcel → Human queue
+          </div>
+        </article>
+
+        <!-- 04: DOT 04 AD GUARD -->
+        <article class="chapter" data-name="Ad Guard">
+          <div class="ch-copy">
+            <span class="ch-kicker">Dot 04 · Wave 2 · Back Office</span>
+            <h2 class="ch-title"><span class="line">Ad <span class="emerald">Guard.</span></span></h2>
+            <p class="ch-desc">
+              Watches active paid campaigns against live size curves. When core sizes sell out silently, Ad Guard flags the leak before budget compounds into dead clicks.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Mode</span><strong>Read-only alert</strong></div>
+              <div class="sig-item"><span>Control</span><strong class="emerald">Team approves pause</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            US 9 / 10 / 11 depleted · $1,420 daily spend exposed · Pause or swap SKU
+          </div>
+        </article>
+
+        <!-- 05: DOT 05 FREIGHT AUDIT -->
+        <article class="chapter" data-name="Freight">
+          <div class="ch-copy">
+            <span class="ch-kicker">Dot 05 · Wave 2 · Back Office</span>
+            <h2 class="ch-title"><span class="line">Freight <span class="emerald">Audit.</span></span></h2>
+            <p class="ch-desc">
+              Cross-checks carrier and 3PL billing against master box specs inside active dispute windows, staging timestamped credit packets without disrupting fulfillment partners.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Dispute Window</span><strong>14 Days</strong></div>
+              <div class="sig-item"><span>Output</span><strong class="emerald">Credit-memo packet</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            Billed 4.2 kg dim vs 2.8 kg spec · 182 parcels flagged · +$3,840 credit staged
+          </div>
+        </article>
+
+        <!-- 06: DOT 06 RETURN SHIELD -->
+        <article class="chapter" data-name="Returns">
+          <div class="ch-copy">
+            <span class="ch-kicker">Dot 06 · Wave 2 · Back Office</span>
+            <h2 class="ch-title"><span class="line">Return <span class="emerald">Shield.</span></span></h2>
+            <p class="ch-desc">
+              Tracks returned inventory sitting inside warehouse inspection queues before ops teams commit cash to duplicate supplier purchase orders.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Focus</span><strong>Quarantine dwell lag</strong></div>
+              <div class="sig-item"><span>Protects</span><strong class="emerald">Working capital</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            Bin Q-14 · 142 units stalled 11d · Overlapping draft PO #4419 flagged for hold
+          </div>
+        </article>
+
+        <!-- 07: DOT 07 INVOICE CHECK -->
+        <article class="chapter" data-name="Invoice">
+          <div class="ch-copy">
+            <span class="ch-kicker">Dot 07 · Wave 2 · Back Office</span>
+            <h2 class="ch-title"><span class="line">Invoice <span class="emerald">Check.</span></span></h2>
+            <p class="ch-desc">
+              Reads factory and packaging PDFs against agreed terms before wires clear. Deterministic rules verify every dollar; models only extract the clauses.
+            </p>
+            <div class="ch-signal">
+              <div class="sig-item"><span>Verification</span><strong>Hard math rules</strong></div>
+              <div class="sig-item"><span>Catches</span><strong class="emerald">Expired tooling &amp; creep</strong></div>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>Illustrative Preview</strong>
+            Billed $247,168 vs Verified $231,040 · Expired tooling fee held ($16,128)
+          </div>
+        </article>
+
+        <!-- 08: ALL 7 LOCK INTO TS -->
+        <article class="chapter" data-name="TS@1">
+          <div class="ch-copy">
+            <span class="ch-kicker">All 7 Connected · TS@1</span>
+            <h2 class="ch-title">
+              <span class="line">One private</span>
+              <span class="line emerald">layer.</span>
+            </h2>
+            <p class="ch-desc">
+              Wave 1 installs in Weeks 1–2 around sales and support. Wave 2 installs in Days 30–60 across ads, freight, returns, and supplier wires — zero tool replacement.
+            </p>
+            <div class="ch-actions">
+              <a class="pill-cta is-emerald" href="./contact.html">Request a private look</a>
+              <a class="pill-cta" href="./exposure.html">Estimate exposure</a>
+            </div>
+          </div>
+          <div class="ch-hud">
+            <strong>TS@1 Monogram</strong>
+            3 white dots form T · 4 emerald dots form S
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bottom whisper-quiet corner nav (Previous / Scroll / Next) -->
+    <div class="bottom-rail" aria-label="Chapter controls">
+      <button id="stepPrev" class="step-link" type="button" style="visibility:hidden;">
+        <small>&larr; Previous</small>
+        <strong id="stepPrevLabel">Intro</strong>
+      </button>
+      <span class="scroll-hint"><i></i>Scroll slowly</span>
+      <button id="stepNext" class="step-link is-next" type="button">
+        <small>Next &rarr;</small>
+        <strong id="stepNextLabel">Concierge</strong>
+      </button>
+    </div>
+
+    <!-- Below the film: VSL slot + pure-black hairline links to all 5 dedicated pages -->
+    <section id="exploreBand" class="end-band">
+      <div class="end-inner">
+        <span class="ch-kicker">Briefing &amp; Deep Dives</span>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);margin:0;letter-spacing:-0.035em;">Go deeper into <span class="emerald">TS@1.</span></h2>
+
+        <!-- Clean architectural VSL slot ready for Client #1 video -->
+        <div style="margin-top:32px;border:1px solid var(--line);padding:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;" data-reveal>
+          <div>
+            <span class="mono emerald" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Founder VSL · Reserved Slot</span>
+            <h3 style="margin:8px 0 6px;font-family:var(--font-display);font-size:1.5rem;">Full walkthrough briefing</h3>
+            <p class="muted" style="margin:0;max-width:52ch;font-size:14.5px;">Our public video briefing goes live here after our first live partner deployment. Until then, qualified US, UK, and European brands can request a private walkthrough directly.</p>
+          </div>
+          <a class="pill-cta is-emerald" href="./contact.html">Request private walkthrough</a>
+        </div>
+
+        <div class="hair-grid" data-reveal>
+          <a class="hair-cell" href="./system.html">
+            <span class="mono emerald" style="font-size:11px;">01 · ARCHITECTURE</span>
+            <h3>System</h3>
+            <p>All 7 named dots and the interactive pure-black stack connection map.</p>
+            <span class="go">Inspect System &rarr;</span>
+          </a>
+          <a class="hair-cell" href="./lab.html">
+            <span class="mono emerald" style="font-size:11px;">02 · SANDBOX</span>
+            <h3>Interactive Lab</h3>
+            <p>Scrub the 60-day order trace, wipe the invoice diff, and compare recovery tones.</p>
+            <span class="go">Launch Lab &rarr;</span>
+          </a>
+          <a class="hair-cell" href="./exposure.html">
+            <span class="mono emerald" style="font-size:11px;">03 · BENCHMARKS</span>
+            <h3>Exposure</h3>
+            <p>Model your 6–12% unaudited blind spot in USD, GBP, or EUR.</p>
+            <span class="go">Estimate Exposure &rarr;</span>
+          </a>
+          <a class="hair-cell" href="./about.html">
+            <span class="mono emerald" style="font-size:11px;">04 · POSTURE</span>
+            <h3>About</h3>
+            <p>Why we keep 95% automated and 5% human, deterministic math, and founder note.</p>
+            <span class="go">Read Posture &rarr;</span>
+          </a>
+          <a class="hair-cell" href="./contact.html">
+            <span class="mono emerald" style="font-size:11px;">05 · ONBOARDING</span>
+            <h3>Private Look</h3>
+            <p>Direct desks (audit@, qusai@), email brief builder, and FAQ.</p>
+            <span class="go">Request Access &rarr;</span>
+          </a>
+          <a class="hair-cell" href="mailto:audit@tailorsystems.run.place">
+            <span class="mono emerald" style="font-size:11px;">DIRECT DESK</span>
+            <h3 class="is-email">audit@tailorsystems.run.place</h3>
+            <p>Strictly for independent US, UK, and European D2C brands.</p>
+            <span class="go">Send email &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-shell">
-      <div>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
-            <g transform="translate(-3,0)">
-              <rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/>
-              <rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/>
-              <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/>
-            </g>
-          </svg>
-          <strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong>
-        </div>
-        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. More sales and protected margin for US, UK, and European D2C brands.</p>
-      </div>
-      <div class="footer-links">
-        <span class="mono" style="color:rgba(255,255,255,0.45);font-size:11.5px;margin-bottom:4px;">PAGES</span>
-        <a href="./index.html">Home &amp; Deck</a>
-        <a href="./system.html">System (7 Dots)</a>
-        <a href="./lab.html">Interactive Lab</a>
-        <a href="./exposure.html">Exposure</a>
-        <a href="./about.html">About</a>
-        <a href="./contact.html">Private look</a>
-      </div>
-      <div class="footer-links">
-        <span class="mono" style="color:rgba(255,255,255,0.45);font-size:11.5px;margin-bottom:4px;">DIRECT</span>
-        <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
-        <a href="mailto:qusai@tailorsystems.run.place">qusai@tailorsystems.run.place</a>
-        <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a>
-      </div>
-      <div class="footer-bottom">
-        <span>TS@1 · US, UK &amp; Europe</span>
-        <span>tailorsystem.work.gd</span>
-      </div>
+  <footer class="sub-footer">
+    <span>TS@1 · Tailor Systems · US, UK &amp; Europe</span>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
+      <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X</a>
     </div>
   </footer>
 
-  <script src="./site.js?v=5" defer></script>
+  <script src="./cinema.js?v=6" defer></script>
 </body>
 </html>

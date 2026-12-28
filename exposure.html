@@ -4,158 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exposure &amp; Rollout | Tailor Systems</title>
-  <meta name="description" content="Estimate annual unaudited margin exposure in USD, GBP, or EUR and review the 2-wave TS@1 rollout timeline.">
+  <meta name="description" content="Pure-black USD, GBP, and EUR leakage estimator, 2026 D2C margin pressures, and the 2-wave TS@1 rollout timeline.">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' fill='%23000000'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%23FFFFFF'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%23FFFFFF'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2310B981' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site.css?v=5">
+  <link rel="stylesheet" href="./cinema.css?v=6">
 </head>
 <body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
-  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+  <canvas id="cinemaCanvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="header-bar">
-      <a class="brand" href="./index.html">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
-          <g transform="translate(-3,0)">
-            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
-            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
-            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
-          </g>
-        </svg>
-        <span>Tailor Systems</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="./index.html">Home</a>
-        <a href="./system.html">System</a>
-        <a href="./lab.html">Lab</a>
-        <a class="is-active" href="./exposure.html">Exposure</a>
-        <a href="./about.html">About</a>
-      </nav>
-      <div class="header-actions">
-        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
-        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
-      </div>
-    </div>
+  <header class="top-chrome is-sub">
+    <a class="brand" href="./index.html"><svg width="26" height="26" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-3,0)"><rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/><rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/><path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/></g></svg><span>TS@1</span></a>
+    <nav class="top-nav-inline" aria-label="Primary" style="justify-content:center;"><a href="./index.html">Home</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a class="is-active" href="./exposure.html">Exposure</a><a href="./about.html">About</a></nav>
+    <div class="top-right"><a class="pill-cta hide-sm" href="./contact.html">Private look</a><button id="menuOpen" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><span></span><span></span></button></div>
   </header>
 
-  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
-    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
-    <a href="./index.html">Home</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a class="is-active" href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a>
+  <nav id="menuOverlay" class="menu-overlay" aria-label="Site navigation">
+    <button id="menuClose" class="menu-close" type="button" aria-label="Close menu">&times;</button>
+    <div class="menu-links"><a href="./index.html"><span class="mono">00</span>Home &amp; 7-Dot Film</a><a href="./system.html"><span class="mono">01</span>System Architecture</a><a href="./lab.html"><span class="mono">02</span>Interactive Lab</a><a class="is-active" href="./exposure.html"><span class="mono">03</span>Exposure Calculator</a><a href="./about.html"><span class="mono">04</span>About &amp; Posture</a><a href="./contact.html"><span class="mono">05</span>Private Look</a></div>
   </nav>
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow"><span class="live-orb" aria-hidden="true"></span><span>USD · GBP · EUR Estimator</span></div>
-        <h1>Estimate your <span class="txt-emerald-live">annual blind spot.</span></h1>
-        <p class="lead">Rising duties, carrier surcharges, broken-size ad spend, and unverified supplier PDFs widen margin leakage every quarter. Model your conservative 6–12% unaudited band below.</p>
+  <main class="page-shell">
+    <span class="ch-kicker">Exposure · 03</span>
+    <h1 class="page-title">Measure the <span class="emerald">blind spot.</span></h1>
+    <p class="page-lead">Duties, carrier surcharges, broken-size ad spend, and unverified supplier PDFs widen margin leakage every quarter. Model your 6–12% unaudited band in USD, GBP, or EUR.</p>
+
+    <section class="section-block" data-reveal>
+      <div class="two-col" style="align-items:center;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px;">
+            <div class="seg" role="group" aria-label="Currency">
+              <button type="button" class="is-active" data-currency="USD" aria-pressed="true">USD</button>
+              <button type="button" data-currency="GBP" aria-pressed="false">GBP</button>
+              <button type="button" data-currency="EUR" aria-pressed="false">EUR</button>
+            </div>
+            <output id="revOutput" class="mono" style="font-size:1.25rem;" for="revSlider">$10M / year</output>
+          </div>
+          <label class="sr-only" for="revSlider">Annual revenue in millions</label>
+          <input id="revSlider" class="range-dark" type="range" min="5" max="40" step="1" value="10">
+          <div class="mono dim" style="display:flex;justify-content:space-between;margin-top:12px;font-size:11.5px;">
+            <span id="rangeMin">$5M</span><span id="rangeMid">$20M</span><span id="rangeMax">$40M</span>
+          </div>
+        </div>
+        <div style="border:1px solid var(--emerald-line);padding:32px;background:rgba(16,185,129,0.04);" aria-live="polite">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;">
+            <div>
+              <span class="mono dim" style="font-size:11px;">CONSERVATIVE (6%)</span>
+              <p id="lowLeak" class="mono" style="margin:8px 0 0;font-size:clamp(2rem,3.4vw,2.8rem);font-weight:500;">$600K</p>
+            </div>
+            <div>
+              <span class="mono emerald" style="font-size:11px;">UPPER BAND (12%)</span>
+              <p id="highLeak" class="mono emerald" style="margin:8px 0 0;font-size:clamp(2rem,3.4vw,2.8rem);font-weight:500;">$1.2M</p>
+            </div>
+          </div>
+          <div style="height:1px;background:var(--line);margin:22px 0 18px;"></div>
+          <p id="monthlyNote" class="muted" style="margin:0;font-size:14.5px;">Roughly $50K to $100K per month crossing between systems without an automated check.</p>
+          <p class="dim mono" style="margin:12px 0 0;font-size:11px;">Illustrative industry benchmark. Actual impact varies by brand history.</p>
+        </div>
       </div>
     </section>
 
-    <section class="band" style="padding-top: 12px;">
-      <div class="band-white-wrap" data-reveal>
-        <div class="grid-2" style="align-items:center;">
-          <div>
-            <h2>Interactive exposure estimator</h2>
-            <p class="txt-muted" style="margin-top:10px;">Select your reporting currency and slide to your annual revenue band.</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 18px;">
-              <div class="segmented" role="group" aria-label="Currency">
-                <button type="button" class="seg-btn is-active" data-currency="USD" aria-pressed="true">USD</button>
-                <button type="button" class="seg-btn" data-currency="GBP" aria-pressed="false">GBP</button>
-                <button type="button" class="seg-btn" data-currency="EUR" aria-pressed="false">EUR</button>
-              </div>
-              <output id="revOutput" class="mono" style="font-size:1.15rem;font-weight:600;" for="revSlider">$10M / year</output>
-            </div>
-            <label class="sr-only" for="revSlider">Annual revenue in millions</label>
-            <input id="revSlider" class="range-input" type="range" min="5" max="40" step="1" value="10">
-            <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;" class="mono txt-muted">
-              <span id="rangeMin">$5M</span><span id="rangeMid">$20M</span><span id="rangeMax">$40M</span>
-            </div>
-          </div>
-
-          <div class="readout-box" aria-live="polite">
-            <div class="readout-pair">
-              <div>
-                <span class="mono" style="font-size:12px;color:rgba(255,255,255,0.6);">Conservative (6%)</span>
-                <p id="lowLeak" class="readout-num mono">$600K</p>
-              </div>
-              <div>
-                <span class="mono" style="font-size:12px;color:rgba(255,255,255,0.6);">Upper band (12%)</span>
-                <p id="highLeak" class="readout-num mono txt-emerald-live">$1.2M</p>
-              </div>
-            </div>
-            <div style="height:1px;background:rgba(255,255,255,0.14);"></div>
-            <p id="monthlyNote" style="margin:0;color:rgba(255,255,255,0.82);font-size:14.5px;">Roughly $50K to $100K per month crossing between systems without an automated check.</p>
-            <span class="mono" style="font-size:11.5px;color:rgba(255,255,255,0.52);">Illustrative industry benchmark. Actual impact varies by SKU mix, shipping lanes, and vendor terms.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="band-white-wrap" data-reveal>
-        <div class="band-head">
-          <div>
-            <h2>Where margin slips in 2026</h2>
-            <p class="txt-muted">Context behind why US, UK, and European D2C teams are replacing manual spreadsheets with continuous auditing.</p>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="clean-table">
-            <thead>
-              <tr><th>Pressure point</th><th>Market context</th><th>TS@1 Dot</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Support cost &amp; load</strong></td><td>Public benchmark: Klarna reported $39M savings &amp; ~69% chats automated in year one, then shifted to hybrid AI + human.</td><td class="mono txt-emerald">Dot 03 · Support</td></tr>
-              <tr><td><strong>Cart abandonment</strong></td><td>Opted-in WhatsApp recovery typically benchmarks at 5–15% (top tier 15–22%) vs 1–3% email.</td><td class="mono txt-emerald">Dot 02 · Recovery</td></tr>
-              <tr><td><strong>Cross-border duties &amp; freight</strong></td><td>US $800 de minimis rollback, EU €150 threshold shifts, and carrier dim-weight surcharges raise landed costs 10–30%.</td><td class="mono txt-emerald">Dot 05 · Freight</td></tr>
-              <tr><td><strong>Depleted-size media waste</strong></td><td>Active ads continue pointing budget toward sold-out core sizes on fast-moving drops.</td><td class="mono txt-emerald">Dot 04 · Ad Guard</td></tr>
-              <tr><td><strong>Tooling &amp; unit-cost drift</strong></td><td>Expired mold fees and unagreed carton tiers slip past manual PDF approvals before wire day.</td><td class="mono txt-emerald">Dot 07 · Invoice</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="band-white-wrap" data-reveal>
-        <div class="band-head">
-          <div>
-            <h2>Two-wave rollout timeline</h2>
-            <p class="txt-muted">Fast, calm installation without tearing out your storefront, helpdesk, or warehouse stack.</p>
-          </div>
-        </div>
-        <div class="timeline">
-          <div class="tl-card">
-            <span class="pill-black">Wave 1 · Weeks 1–2</span>
-            <h3 style="margin-top:14px;">Front-office launch</h3>
-            <p style="margin-top:8px;">Connect Dots 01–03 (Concierge, Recovery, Support) read-first across catalog stock and real order tracking. Live human handoff stays active from day one.</p>
-          </div>
-          <div class="tl-card is-emerald">
-            <span class="pill-black">Wave 2 · Days 30–60</span>
-            <h3 style="margin-top:14px;color:#fff;">Back-office protection</h3>
-            <p style="margin-top:8px;">Layer Dots 04–07 (Ad Guard, Freight Audit, Return Shield, Invoice Check) onto Meta, carrier billing portals, return queues, and incoming supplier PDFs.</p>
-          </div>
-        </div>
-        <div style="margin-top:26px;">
-          <a class="btn btn-emerald" href="./contact.html">Discuss private terms &rarr;</a>
-        </div>
+    <section class="section-block" data-reveal>
+      <h2>2026 market pressures</h2>
+      <div style="overflow-x:auto;">
+        <table class="dark-table">
+          <thead><tr><th>Pressure</th><th>Verified Context</th><th>TS@1 Dot</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Support volume</strong></td><td class="muted">Klarna reported $39M savings &amp; ~69% chats in year one, then shifted to hybrid AI + human.</td><td class="mono emerald">Dot 03 · Support</td></tr>
+            <tr><td><strong>Cart abandonment</strong></td><td class="muted">Opted-in WhatsApp recovery typically runs 5–15% (top tier 15–22%) vs 1–3% email.</td><td class="mono emerald">Dot 02 · Recovery</td></tr>
+            <tr><td><strong>Duties &amp; freight</strong></td><td class="muted">US $800 de minimis rollback, EU €150 threshold shifts, and carrier surcharges lift landed costs 10–30%.</td><td class="mono emerald">Dot 05 · Freight</td></tr>
+            <tr><td><strong>Broken-size ads</strong></td><td class="muted">Paid campaigns continue sending spend to sold-out core sizes on fast drops.</td><td class="mono emerald">Dot 04 · Ad Guard</td></tr>
+            <tr><td><strong>Supplier PDF creep</strong></td><td class="muted">Expired mold/tooling fees and carton tiers slip past manual pre-wire approvals.</td><td class="mono emerald">Dot 07 · Invoice</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-shell">
-      <div>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-3,0)"><rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/><rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/><path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/></g></svg><strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong></div>
-        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. US, UK &amp; Europe D2C.</p>
-      </div>
-      <div class="footer-links"><a href="./index.html">Home &amp; Deck</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a></div>
-      <div class="footer-links"><a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a><a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a></div>
-      <div class="footer-bottom"><span>TS@1</span><span>tailorsystem.work.gd</span></div>
-    </div>
+  <footer class="sub-footer">
+    <span>TS@1 · Tailor Systems · US, UK &amp; Europe</span>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;"><a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a><a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X</a></div>
   </footer>
-  <script src="./site.js?v=5" defer></script>
+  <script src="./cinema.js?v=6" defer></script>
 </body>
 </html>
