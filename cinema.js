@@ -17,15 +17,15 @@
   if (canvas) {
     const ctx = canvas.getContext("2d");
     const isMob = () => window.innerWidth < 720;
-    const COUNT = isMob() ? 320 : 680;
+    const COUNT = isMob() ? 440 : 680;
     const TOTAL_CHAPTERS = 9;
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.8);
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
       w = window.innerWidth;
       h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -214,16 +214,16 @@
           pos[i].x += (tx + wobbleX + parX - pos[i].x) * (reduced ? 1 : 0.12);
           pos[i].y += (ty + wobbleY + parY - pos[i].y) * (reduced ? 1 : 0.12);
 
-          const sx = cx + pos[i].x * scale;
-          const sy = cy + pos[i].y * scale;
-          const sz = (i % 7 === 0 ? 2.5 : 1.55);
+          const sx = Math.round((cx + pos[i].x * scale) * 2) / 2;
+          const sy = Math.round((cy + pos[i].y * scale) * 2) / 2;
+          const sz = isMob() ? (i % 7 === 0 ? 2.1 : 1.35) : (i % 7 === 0 ? 2.5 : 1.55);
 
           ctx.beginPath();
           ctx.arc(sx, sy, sz, 0, Math.PI * 2);
           if (tc > 0.5) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${(0.45 + Math.sin(t * 1.4 + i) * 0.25).toFixed(2)})`;
+            ctx.fillStyle = `rgba(16, 185, 129, ${(0.58 + Math.sin(t * 1.4 + i) * 0.24).toFixed(2)})`;
           } else {
-            ctx.fillStyle = `rgba(255, 255, 255, ${(0.38 + Math.cos(t * 1.2 + i) * 0.2).toFixed(2)})`;
+            ctx.fillStyle = `rgba(255, 255, 255, ${(0.52 + Math.cos(t * 1.2 + i) * 0.2).toFixed(2)})`;
           }
           ctx.fill();
         }
@@ -254,8 +254,8 @@
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = i % 3 === 0 ? "rgba(255,255,255,0.045)" : "rgba(16,185,129,0.085)";
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = i % 3 === 0 ? "rgba(255,255,255,0.06)" : "rgba(16,185,129,0.11)";
+          ctx.lineWidth = isMob() ? 0.85 : 1;
           ctx.stroke();
         }
       }
