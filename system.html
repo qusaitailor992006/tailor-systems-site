@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System — 7 Named Dots | Tailor Systems</title>
+  <meta name="description" content="Explore all 7 TS@1 agents across Wave 1 Front Office and Wave 2 Back Office, plus how Tailor Systems plugs into your existing D2C stack.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css?v=5">
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
+          <g transform="translate(-3,0)">
+            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
+          </g>
+        </svg>
+        <span>Tailor Systems</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a class="is-active" href="./system.html">System</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./exposure.html">Exposure</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+    <a href="./index.html">Home</a>
+    <a class="is-active" href="./system.html">System</a>
+    <a href="./lab.html">Lab</a>
+    <a href="./exposure.html">Exposure</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Private look</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="live-orb" aria-hidden="true"></span><span>Architecture · High-level overview</span></div>
+        <h1>The 7 named <span class="txt-emerald-live">TS@1</span> dots.</h1>
+        <p class="lead">Three front-office agents that capture revenue without discount blasts. Four back-office agents that catch cash leaks before funds leave the bank. We keep internal rules private and deploy read-only first.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top: 12px;">
+      <!-- WAVE 1 -->
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head">
+          <div>
+            <span class="pill-black">Wave 1 · Weeks 1–2</span>
+            <h2 style="margin-top: 12px;">Front office — 3 white dots</h2>
+            <p class="txt-muted">Revenue capture and hybrid customer care connected to live catalog stock and real order state.</p>
+          </div>
+          <div class="seven-dots" aria-hidden="true">
+            <span class="dot-chip is-black is-lit"></span>
+            <span class="dot-chip is-black is-lit"></span>
+            <span class="dot-chip is-black is-lit"></span>
+            <span class="dot-gap"></span>
+            <span class="dot-chip is-emerald" style="opacity:0.3"></span>
+            <span class="dot-chip is-emerald" style="opacity:0.3"></span>
+            <span class="dot-chip is-emerald" style="opacity:0.3"></span>
+            <span class="dot-chip is-emerald" style="opacity:0.3"></span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article id="dot1" class="card" data-spotlight>
+            <span class="dot-chip is-black"></span>
+            <span class="mono txt-muted">DOT 01</span>
+            <h3>Concierge</h3>
+            <p>Voice and text shopping guide that reads live inventory and returns exact product picks plus outfit pairings. WhatsApp in UK/EU; IG DM, web chat, SMS, and email in the US.</p>
+          </article>
+          <article id="dot2" class="card" data-spotlight>
+            <span class="dot-chip is-black"></span>
+            <span class="mono txt-muted">DOT 02</span>
+            <h3>Recovery</h3>
+            <p>Intent-scored cart follow-ups that pause on human replies. Replaces robotic 15%-off spam with timely, behavior-aware guidance designed to protect gross margin.</p>
+          </article>
+          <article id="dot3" class="card" data-spotlight>
+            <span class="dot-chip is-black"></span>
+            <span class="mono txt-muted">DOT 03</span>
+            <h3>Support</h3>
+            <p>Hybrid Tier-1 resolution tied directly to real tracking and exchange records. Routine tickets finish in seconds while sensitive or VIP cases route to humans with context.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- WAVE 2 -->
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head">
+          <div>
+            <span class="pill-emerald">Wave 2 · Days 30–60</span>
+            <h2 style="margin-top: 12px;">Back office — 4 emerald dots</h2>
+            <p class="txt-muted">Margin surveillance across paid acquisition, carriers, warehouse returns, and incoming supplier PDFs.</p>
+          </div>
+          <div class="seven-dots" aria-hidden="true">
+            <span class="dot-chip is-black" style="opacity:0.3"></span>
+            <span class="dot-chip is-black" style="opacity:0.3"></span>
+            <span class="dot-chip is-black" style="opacity:0.3"></span>
+            <span class="dot-gap"></span>
+            <span class="dot-chip is-emerald is-lit"></span>
+            <span class="dot-chip is-emerald is-lit"></span>
+            <span class="dot-chip is-emerald is-lit"></span>
+            <span class="dot-chip is-emerald is-lit"></span>
+          </div>
+        </div>
+        <div class="grid-4">
+          <article id="dot4" class="card" data-spotlight>
+            <span class="dot-chip is-emerald"></span>
+            <span class="mono txt-emerald">DOT 04</span>
+            <h3>Ad Guard</h3>
+            <p>Flags paid campaigns sending clicks to SKUs with depleted core sizes before wasted spend compounds.</p>
+          </article>
+          <article id="dot5" class="card" data-spotlight>
+            <span class="dot-chip is-emerald"></span>
+            <span class="mono txt-emerald">DOT 05</span>
+            <h3>Freight Audit</h3>
+            <p>Surfaces dimensional-weight drift and fee creep inside active 14-day dispute windows with clean credit packets.</p>
+          </article>
+          <article id="dot6" class="card" data-spotlight>
+            <span class="dot-chip is-emerald"></span>
+            <span class="mono txt-emerald">DOT 06</span>
+            <h3>Return Shield</h3>
+            <p>Catches slow return-inspection bins before teams commit cash to duplicate supplier purchase orders.</p>
+          </article>
+          <article id="dot7" class="card" data-spotlight>
+            <span class="dot-chip is-emerald"></span>
+            <span class="mono txt-emerald">DOT 07</span>
+            <h3>Invoice Check</h3>
+            <p>Verifies factory and packaging PDFs for expired tooling fees and cost drift using hard math checks pre-wire.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE STACK HUB -->
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head">
+          <div>
+            <h2>Plugs into what you already run</h2>
+            <p class="txt-muted">Click any tool below to see how TS@1 reads it without replacing your existing platform.</p>
+          </div>
+        </div>
+        <div class="stack-hub">
+          <div class="stack-col">
+            <button type="button" class="stack-node is-selected" data-stack-title="Shopify / Shopify Plus" data-stack-detail="Read-only catalog, live size-curve inventory, order status, and abandoned checkout signals powering Dots 01, 02, 03, and 04.">Shopify / Shopify Plus <span class="mono txt-emerald">&rarr;</span></button>
+            <button type="button" class="stack-node" data-stack-title="Meta Ads Manager" data-stack-detail="Monitors active ad-set spend against real SKU size availability to flag depleted-size traffic leaks early (Dot 04).">Meta Ads Manager <span class="mono txt-emerald">&rarr;</span></button>
+            <button type="button" class="stack-node" data-stack-title="WhatsApp / IG / SMS / Web" data-stack-detail="Buyer conversation layer across voice notes, chat, and opt-in cart recovery — pausing automatically whenever a human replies (Dots 01–03).">WhatsApp / IG / SMS <span class="mono txt-emerald">&rarr;</span></button>
+          </div>
+          <div class="stack-center" aria-label="TS@1 Hub">
+            <svg width="48" height="48" viewBox="0 0 256 256" aria-hidden="true">
+              <g transform="translate(-3,0)">
+                <rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/>
+                <rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/>
+                <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/>
+              </g>
+            </svg>
+            <span class="mono" style="font-size:11px;color:#10B981;">TS@1 LAYER</span>
+          </div>
+          <div class="stack-col">
+            <button type="button" class="stack-node" data-stack-title="3PL &amp; Carrier Portals" data-stack-detail="Ingests billed weight tiers and surcharges against master product dimensions inside 14-day dispute windows (Dot 05).">3PL &amp; Carrier Billing <span class="mono txt-emerald">&rarr;</span></button>
+            <button type="button" class="stack-node" data-stack-title="Warehouse Return Bins" data-stack-detail="Tracks inspection dwell time and compares held inventory against pending supplier purchase orders (Dot 06).">Returns &amp; WMS <span class="mono txt-emerald">&rarr;</span></button>
+            <button type="button" class="stack-node" data-stack-title="Factory &amp; Packaging PDFs" data-stack-detail="Extracts line items for deterministic math verification before finance clears wire transfers (Dot 07).">Supplier PDFs <span class="mono txt-emerald">&rarr;</span></button>
+          </div>
+        </div>
+        <div class="stack-detail" aria-live="polite">
+          <strong id="stackDetailTitle" class="mono txt-emerald-live">Shopify / Shopify Plus</strong>
+          <span id="stackDetailText">Read-only catalog, live size-curve inventory, order status, and abandoned checkout signals powering Dots 01, 02, 03, and 04.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-3,0)"><rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/><rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/><path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/></g></svg>
+          <strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong>
+        </div>
+        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. US, UK &amp; Europe D2C.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home &amp; Deck</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
+        <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a>
+      </div>
+      <div class="footer-bottom"><span>TS@1</span><span>tailorsystem.work.gd</span></div>
+    </div>
+  </footer>
+  <script src="./site.js?v=5" defer></script>
+</body>
+</html>

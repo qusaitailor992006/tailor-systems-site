@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Private Look | Tailor Systems</title>
+  <meta name="description" content="Request a private walkthrough of TS@1 for your US, UK, or European D2C brand. Read-only start, direct founder response.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css?v=5">
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
+          <g transform="translate(-3,0)">
+            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
+          </g>
+        </svg>
+        <span>Tailor Systems</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./system.html">System</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./exposure.html">Exposure</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+    <a href="./index.html">Home</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a class="is-active" href="./contact.html">Private look</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="live-orb" aria-hidden="true"></span><span>Private Onboarding</span></div>
+        <h1>Request a <span class="txt-emerald-live">private look.</span></h1>
+        <p class="lead">We share full walkthroughs, commercial terms, and a read-only 48-hour diagnostic privately with qualified US, UK, and European D2C teams.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top: 12px;">
+      <div class="band-white-wrap" data-reveal>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <h2>Direct desks</h2>
+            <p class="txt-muted" style="margin-top:10px;">Email either desk directly or prepare a structured note on the right.</p>
+            <div style="margin-top:24px;border-top:1px solid var(--line);">
+              <div style="padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div><span class="mono txt-muted" style="font-size:11.5px;display:block;">PRIVATE AUDIT DESK</span><a class="mono" style="text-decoration:none;font-size:14.5px;font-weight:500;" href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a></div>
+                <button type="button" class="copy-btn" data-copy="audit@tailorsystems.run.place">Copy</button>
+              </div>
+              <div style="padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div><span class="mono txt-muted" style="font-size:11.5px;display:block;">FOUNDER</span><a class="mono" style="text-decoration:none;font-size:14.5px;font-weight:500;" href="mailto:qusai@tailorsystems.run.place">qusai@tailorsystems.run.place</a></div>
+                <button type="button" class="copy-btn" data-copy="qusai@tailorsystems.run.place">Copy</button>
+              </div>
+            </div>
+            <div style="margin-top:22px;padding:18px;border-radius:12px;background:var(--emerald-tint);color:var(--emerald-deep);font-size:14px;">
+              <strong>What happens next:</strong> we confirm fit, share the live walkthrough privately, and scope Wave 1 (Weeks 1–2) around your existing channels with zero disruption.
+            </div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;">
+            <h3 style="margin-bottom:20px;">Prepare your note</h3>
+            <div class="field"><label for="brandInput">Brand name</label><input id="brandInput" type="text" placeholder="Example: Northline Footwear" autocomplete="organization"></div>
+            <div class="field">
+              <label for="regionSelect">Primary market</label>
+              <select id="regionSelect">
+                <option value="United States" selected>United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Europe">Europe</option>
+                <option value="Other international">Other international</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bandSelect">Annual revenue band</label>
+              <select id="bandSelect">
+                <option value="$5M–$15M">$5M–$15M</option>
+                <option value="$15M–$30M" selected>$15M–$30M</option>
+                <option value="$30M+">$30M+</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+              <a id="mailtoBtn" class="btn btn-emerald" href="mailto:audit@tailorsystems.run.place">Open email draft</a>
+              <button id="copyBriefBtn" class="btn btn-outline-dark" type="button">Copy note</button>
+            </div>
+            <p id="briefStatus" style="min-height:20px;margin:12px 0 0;font-size:13px;color:var(--emerald);" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head"><div><h2>Common questions</h2></div></div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do we have to replace Shopify, Gorgias, or our 3PL?</summary>
+            <p>No. TS@1 connects beside the tools you already run, starting read-only so nothing disrupts live orders, warehouse operations, or customer support.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why aren't full rulebooks or pricing listed publicly?</summary>
+            <p>Every brand has different shipping lanes, tooling terms, and channel mixes. We walk qualified US, UK, and European teams through full commercial terms and architecture privately.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does AI handle sensitive VIP complaints or bank disputes alone?</summary>
+            <p>Never. Wave 1 handles routine volume and hands nuanced conversations to your team. Wave 2 flags exceptions and stages packets — humans approve every pause, credit claim, and wire hold.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-3,0)"><rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/><rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/><path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/></g></svg><strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong></div>
+        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. US, UK &amp; Europe D2C.</p>
+      </div>
+      <div class="footer-links"><a href="./index.html">Home &amp; Deck</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a></div>
+      <div class="footer-links"><a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a><a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a></div>
+      <div class="footer-bottom"><span>TS@1</span><span>tailorsystem.work.gd</span></div>
+    </div>
+  </footer>
+  <script src="./site.js?v=5" defer></script>
+</body>
+</html>

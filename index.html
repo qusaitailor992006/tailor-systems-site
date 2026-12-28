@@ -4,383 +4,520 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tailor Systems | Seven Agents. One System.</title>
-  <meta name="description" content="TS@1 installs seven coordinated AI agents across sales, customer support, and margin protection for scaling US, UK, and EU D2C brands. Private deployment around your existing tools.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="TS@1 installs seven coordinated AI agents across sales, support, and margin protection for US, UK, and European D2C brands. Interactive 7-dot presentation.">
+  <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Tailor Systems — Seven agents. One system.">
-  <meta property="og:description" content="More sales. Protected margin. Built for scaling US, UK, and EU D2C brands without replacing your stack.">
+  <meta property="og:description" content="Scroll the 7-dot TS@1 presentation. More sales. Protected margin. For US, UK, and EU D2C brands.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tailorsystem.work.gd/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='36' fill='%23000000'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%23FAFAFA'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%23FAFAFA'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2310B981' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./site.css?v=5">
 </head>
 <body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
 
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Tailor Systems home">
-        <svg class="brand-mark" width="30" height="30" viewBox="0 0 256 256" aria-hidden="true">
-          <rect width="256" height="256" rx="44" fill="#000000"/>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="./index.html" aria-label="Tailor Systems home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
           <g transform="translate(-3,0)">
-            <rect x="42" y="68" width="76" height="26" rx="1" fill="#FAFAFA"/>
-            <rect x="67" y="68" width="26" height="120" rx="1" fill="#FAFAFA"/>
-            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/>
+            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
           </g>
         </svg>
-        <span class="brand-name">Tailor Systems</span>
+        <span>Tailor Systems</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#system">System</a>
-        <a href="#proof">Interactive view</a>
-        <a href="#calculator">Exposure</a>
+        <a class="is-active" href="./index.html">Home</a>
+        <a href="./system.html">System</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./exposure.html">Exposure</a>
+        <a href="./about.html">About</a>
       </nav>
-      <a class="btn btn-sm btn-primary" href="#request">Private look</a>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+    <a class="is-active" href="./index.html">Home</a>
+    <a href="./system.html">System</a>
+    <a href="./lab.html">Lab</a>
+    <a href="./exposure.html">Exposure</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Private look</a>
+  </nav>
+
   <main id="main">
-    <!-- HERO: Crisp editorial white + deep jewel emerald -->
-    <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="signal-dots" aria-hidden="true">
-            <span class="sdot is-charcoal"></span>
-            <span class="sdot is-charcoal"></span>
-            <span class="sdot is-charcoal"></span>
-            <span class="sdot-gap"></span>
-            <span class="sdot is-emerald"></span>
-            <span class="sdot is-emerald"></span>
-            <span class="sdot is-emerald"></span>
-            <span class="sdot is-emerald"></span>
+    <!-- HERO: Living animated black background + crisp white keynote card -->
+    <section class="hero-stage">
+      <div class="container hero-layout">
+        <div data-reveal class="is-in">
+          <div class="eyebrow">
+            <span class="live-orb" aria-hidden="true"></span>
+            <span>TS@1 · US, UK &amp; Europe D2C</span>
           </div>
-          <h1>Seven agents.<br><span>One system.</span></h1>
+          <h1 class="hero-title">Seven dots.<br><span class="accent">One system.</span></h1>
           <p class="hero-lead">
-            More sales. Protected margin. Built privately for scaling US, UK, and European D2C brands without replacing the tools your team already runs.
+            More sales on the front end. Protected margin on the back end. Scroll slowly below to walk through our interactive 7-dot presentation — or jump straight into any page.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#request">Request a private look</a>
-            <a class="btn btn-ghost" href="#proof">See it in motion</a>
+          <div class="hero-cta-row">
+            <a class="btn btn-white" href="#pptDeck">Start the deck</a>
+            <a class="btn btn-outline-light" href="./contact.html">Request a private look</a>
           </div>
-          <p class="hero-meta">TS@1 &nbsp;·&nbsp; US, UK &amp; Europe &nbsp;·&nbsp; Read-only start</p>
+          <div class="scroll-cue">
+            <span class="scroll-mouse" aria-hidden="true"></span>
+            <span>Slow scroll to open each dot</span>
+          </div>
         </div>
 
-        <aside class="hero-card" aria-label="TS@1 operating summary">
-          <div class="hero-card-top">
-            <span class="card-title">TS@1 Operating Layer</span>
-            <span class="status-pill">2-Wave Install</span>
-          </div>
-          <div class="pillar-row">
-            <div>
-              <p class="pillar-label">Wave 1 · Front office</p>
-              <p class="pillar-title">3 customer-facing agents</p>
-              <p class="pillar-desc">Voice shopping, cart recovery, and hybrid support. Sensitive cases stay human.</p>
+        <aside class="hero-white-card" data-reveal data-reveal-delay="1" aria-label="Seven named TS@1 dots">
+          <div class="hwc-top">
+            <div class="hwc-brand">
+              <svg width="26" height="26" viewBox="0 0 256 256" aria-hidden="true">
+                <g transform="translate(-3,0)">
+                  <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+                  <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+                  <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
+                </g>
+              </svg>
+              <span>TS@1 Deck Map</span>
             </div>
-            <span class="pillar-num">03</span>
+            <span class="pill-emerald">2 Waves</span>
           </div>
-          <div class="pillar-row">
-            <div>
-              <p class="pillar-label">Wave 2 · Back office</p>
-              <p class="pillar-title">4 margin-protection agents</p>
-              <p class="pillar-desc">Monitors ad waste, carrier billing, returns, and supplier invoices before cash leaves.</p>
-            </div>
-            <span class="pillar-num is-emerald">04</span>
+
+          <div class="dot-roster">
+            <a class="roster-item" href="./system.html#dot1"><span class="dot-chip is-black"></span>Concierge<span class="mono">01</span></a>
+            <a class="roster-item" href="./system.html#dot2"><span class="dot-chip is-black"></span>Recovery<span class="mono">02</span></a>
+            <a class="roster-item" href="./system.html#dot3"><span class="dot-chip is-black"></span>Support<span class="mono">03</span></a>
+            <a class="roster-item" href="./system.html#dot4"><span class="dot-chip is-emerald"></span>Ad Guard<span class="mono">04</span></a>
+            <a class="roster-item" href="./system.html#dot5"><span class="dot-chip is-emerald"></span>Freight Audit<span class="mono">05</span></a>
+            <a class="roster-item" href="./system.html#dot6"><span class="dot-chip is-emerald"></span>Return Shield<span class="mono">06</span></a>
+            <a class="roster-item" href="./system.html#dot7" style="grid-column: 1 / -1;"><span class="dot-chip is-emerald"></span>Invoice Check — pre-wire PDF &amp; tooling audit<span class="mono">07</span></a>
           </div>
-          <div class="hero-card-foot">
-            <span>Benchmark unaudited drag</span>
-            <strong class="mono">6–12% / year</strong>
+
+          <div class="hwc-stats">
+            <div class="hwc-stat"><strong data-count="7">7</strong><span>named agents</span></div>
+            <div class="hwc-stat"><strong data-count="95" data-suffix="%">95%</strong><span>automated flow</span></div>
+            <div class="hwc-stat"><strong>6–12%</strong><span>unaudited drag</span></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- SYSTEM OVERVIEW (High-level only — zero playbook leaked!) -->
-    <section id="system" class="section bg-soft border-y">
-      <div class="container">
-        <div class="section-head split-head">
+    <!-- SCROLLYTELLING PPT INSIDE THE WEBSITE -->
+    <section id="pptDeck" class="ppt-section" aria-label="Interactive 7-dot scroll presentation">
+      <div class="ppt-track" id="pptTrack">
+        <div class="ppt-sticky">
+          <div class="ppt-shell" id="pptShell">
+            <div class="ppt-chrome">
+              <div class="ppt-chrome-left">
+                <span class="ppt-badge">TS@1 DECK</span>
+                <span class="ppt-slide-label" id="pptSlideLabel">00 / 08 — Seven Dots, One System</span>
+              </div>
+              <div class="ppt-chrome-right">
+                <button id="pptPrev" class="ppt-ctrl" type="button" aria-label="Previous slide">&larr;</button>
+                <button id="pptNext" class="ppt-ctrl" type="button" aria-label="Next slide">&rarr;</button>
+                <button id="pptFullscreen" class="ppt-ctrl" type="button">Present</button>
+              </div>
+            </div>
+
+            <div class="ppt-stage">
+              <!-- Slide 00: Intro -->
+              <article class="ppt-slide is-center is-active" data-title="00 / 08 — Overview">
+                <div>
+                  <div class="orbit-wrap" aria-hidden="true">
+                    <span class="orbit-dot is-white"></span>
+                    <span class="orbit-dot is-white"></span>
+                    <span class="orbit-dot is-white"></span>
+                    <span class="dot-gap"></span>
+                    <span class="orbit-dot is-emerald"></span>
+                    <span class="orbit-dot is-emerald"></span>
+                    <span class="orbit-dot is-emerald"></span>
+                    <span class="orbit-dot is-emerald"></span>
+                  </div>
+                  <h2 class="ppt-title">Three sell. Four protect.<br><span class="dot-accent">Seven act as one.</span></h2>
+                  <p class="ppt-desc" style="margin-inline: auto;">
+                    Every dot represents one specialized agent installed around your existing Shopify stack. Keep scrolling to inspect Dot 01 through Dot 07 — or click any dot on the rail below.
+                  </p>
+                  <div style="margin-top: 24px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <span class="pill-black">Wave 1 · Dots 01–03 (Front Office)</span>
+                    <span class="pill-emerald">Wave 2 · Dots 04–07 (Back Office)</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 01: Dot 1 Concierge -->
+              <article class="ppt-slide" data-title="01 / 08 — Dot 01: Concierge">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-front"></span>
+                    <span class="ppt-kicker">DOT 01 · WAVE 1 · FRONT OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Concierge<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Voice and text shopping guide plugged straight into live catalog inventory. Buyers ask in plain language — or send a voice note — and get exact stock-matched picks and styling pairs in seconds.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>UK &amp; EU: WhatsApp voice + chat shopping</li>
+                    <li>US: IG DM, web chat, SMS &amp; email guidance</li>
+                    <li>Zero dead links — checks real size availability first</li>
+                  </ul>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>whatsapp-concierge.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="chat-bubble is-user"><span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>“Looking for low-top sneakers around $140, size US 10.”</div>
+                    <div class="chat-bubble is-agent">Got 3 pairs in stock in US 10 right now. Top match: Slate Runner Low ($135) — want pants that pair cleanly with it?</div>
+                    <div class="mock-row is-highlight"><span>Slate Runner Low · US 10</span><span class="mono">$135 · In stock</span></div>
+                    <div class="mock-row"><span>Suggested pairing · Charcoal Trouser</span><span class="mono">+$88</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 02: Dot 2 Recovery -->
+              <article class="ppt-slide" data-title="02 / 08 — Dot 02: Recovery">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-front"></span>
+                    <span class="ppt-kicker">DOT 02 · WAVE 1 · FRONT OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Recovery<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Intent-led cart recovery that pauses immediately when a buyer replies. Reads browsing signals and follows up like your sharpest stylist instead of blasting blanket 15%-off codes.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>4 internal roles coordinate pause, intent, copy &amp; handoff</li>
+                    <li>Protects gross margin by holding back unnecessary discounts</li>
+                    <li>Opted-in WhatsApp recovery typically sits at 5–15% (vs 1–3% email)</li>
+                  </ul>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>cart-intent-score.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-row"><span>Session dwell · Obsidian Overshirt</span><span class="mono">6m 14s</span></div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>Buying intent score</span><strong class="mono txt-emerald">9.1 / 10</strong></div>
+                      <div class="mock-meter"><span style="width:91%"></span></div>
+                    </div>
+                    <div class="chat-bubble is-agent">Saw you checking the Obsidian Overshirt in L — only 2 pieces left before next month's restock. Want me to hold it for 20 minutes?</div>
+                    <span class="mock-note">Gatekeeper status: paused on human reply · 0% discount burned</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 03: Dot 3 Support -->
+              <article class="ppt-slide" data-title="03 / 08 — Dot 03: Support">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-front"></span>
+                    <span class="ppt-kicker">DOT 03 · WAVE 1 · FRONT OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Support<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Connected straight to real order status, tracking, sizing, and exchange policies. Handles routine tickets fast while keeping VIP, dispute, and sensitive conversations with humans.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>Public benchmark: Klarna reported $39M savings &amp; ~69% chats in year one</li>
+                    <li>2025 industry lesson: hybrid AI + human beats over-automation</li>
+                    <li>Clean handoff summaries — buyers never repeat themselves</li>
+                  </ul>
+                </div>
+                <div class="mock-frame is-dark">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>hybrid-queue.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-row"><span>#88412 · Where is my parcel?</span><span class="mono txt-emerald-live">Resolved · 4s</span></div>
+                    <div class="mock-row"><span>#88419 · Swap UK 8 to UK 9</span><span class="mono txt-emerald-live">Resolved · 11s</span></div>
+                    <div class="mock-row"><span>#88424 · Damaged box · VIP</span><span class="mono">Human queue</span></div>
+                    <div class="mock-row"><span>#88430 · Sizing question</span><span class="mono txt-emerald-live">Resolved · 3s</span></div>
+                    <span class="mock-note">95% routine handled autonomously · 5% kept human</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 04: Dot 4 Ad Guard -->
+              <article class="ppt-slide" data-title="04 / 08 — Dot 04: Ad Guard">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-back"></span>
+                    <span class="ppt-kicker">DOT 04 · WAVE 2 · BACK OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Ad Guard<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Watches active paid ad campaigns against live size-curve stock. When best-selling sizes sell out silently, Ad Guard flags the leak before more media budget burns into dead clicks.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>Monitors core sizes across footwear &amp; apparel SKUs</li>
+                    <li>Alerts media buyers with exact SKU &amp; spend exposure</li>
+                    <li>Read-only start — your team approves every pause</li>
+                  </ul>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>ad-size-guard.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-row is-highlight"><span>Meta · Court Sneaker Drop</span><span class="mono">3 core sizes out</span></div>
+                    <div class="mock-row"><span>Size US 9 / 10 / 11 stock</span><span class="mono">0 · 1 · 0 units</span></div>
+                    <div class="mock-row"><span>Est. daily spend exposed</span><span class="mono">$1,420 / day</span></div>
+                    <div class="mock-row"><span>Recommended action</span><span class="mono txt-emerald">Pause or swap SKU</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 05: Dot 5 Freight Audit -->
+              <article class="ppt-slide" data-title="05 / 08 — Dot 05: Freight Audit">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-back"></span>
+                    <span class="ppt-kicker">DOT 05 · WAVE 2 · BACK OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Freight Audit<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Cross-checks every carrier and 3PL billing line against parcel spec sheets inside active dispute windows — assembling clean, timestamped credit-memo packets without upsetting fulfillment partners.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>Catches dimensional-weight drift and unexpected surcharges</li>
+                    <li>Built strictly around 14-day dispute deadlines</li>
+                    <li>Evidence packets ready for finance sign-off</li>
+                  </ul>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>carrier-audit.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-row"><span>Billed tier · Box M (EU lane)</span><span class="mono">4.2 kg dim</span></div>
+                    <div class="mock-row"><span>Catalog master spec</span><span class="mono">2.8 kg dim</span></div>
+                    <div class="mock-row is-highlight"><span>182 parcels flagged in window</span><span class="mono">+$3,840 credit</span></div>
+                    <span class="mock-note">Dispute window closes in 6 days · Packet staged</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 06: Dot 6 Return Shield -->
+              <article class="ppt-slide" data-title="06 / 08 — Dot 06: Return Shield">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-back"></span>
+                    <span class="ppt-kicker">DOT 06 · WAVE 2 · BACK OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Return Shield<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Tracks returned inventory sitting inside warehouse inspection queues before ops teams reorder fresh stock they already own. Prevents trapped cash and duplicate supplier purchase orders.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>Surfaces stalled quarantine dwell times early</li>
+                    <li>Flags pending POs overlapping with sellable returns</li>
+                    <li>Protects working capital across seasonal drops</li>
+                  </ul>
+                </div>
+                <div class="mock-frame is-dark">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>return-quarantine.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-row"><span>Bin Q-14 · Fleece Hoodie (L)</span><span class="mono">142 units · 11d</span></div>
+                    <div class="mock-row"><span>Draft PO #4419 waiting</span><span class="mono">300 units</span></div>
+                    <div class="mock-row"><span>Action flagged</span><span class="mono txt-emerald-live">Hold duplicate PO</span></div>
+                    <span class="mock-note">Frees working capital before factory deposit</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 07: Dot 7 Invoice Check -->
+              <article class="ppt-slide" data-title="07 / 08 — Dot 07: Invoice Check">
+                <div>
+                  <div class="ppt-dot-header">
+                    <span class="ppt-dot-orb is-back"></span>
+                    <span class="ppt-kicker">DOT 07 · WAVE 2 · BACK OFFICE</span>
+                  </div>
+                  <h2 class="ppt-title">Invoice Check<span class="dot-accent">.</span></h2>
+                  <p class="ppt-desc">
+                    Reads incoming factory, freight, and packaging PDFs against agreed terms before wires clear. Deterministic rules verify every dollar; models only extract the clauses.
+                  </p>
+                  <ul class="ppt-points">
+                    <li>Catches expired mold/tooling fees and silent unit-cost creep</li>
+                    <li>Hard math verification — never trusts AI arithmetic</li>
+                    <li>Flags exceptions right before finance approves payment</li>
+                  </ul>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-bar">
+                    <span class="mock-lights"><i></i><i></i><i></i></span>
+                    <span>invoice-verify.preview</span>
+                    <span class="mock-tag">Illustrative</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-row"><span>Production (38.4k units)</span><span class="mono">$211,200</span></div>
+                    <div class="mock-row"><span>Cartons &amp; inserts</span><span class="mono">$19,840</span></div>
+                    <div class="mock-row is-highlight"><span>Expired tooling fee flagged</span><span class="mono">Hold $16,128</span></div>
+                    <div class="mock-row"><span>Verified wire total</span><strong class="mono txt-emerald">$231,040</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 08: All 7 Connected -->
+              <article class="ppt-slide is-center" data-title="08 / 08 — One System (TS@1)">
+                <div>
+                  <div style="margin-bottom: 18px;">
+                    <svg width="76" height="76" viewBox="0 0 256 256" aria-hidden="true">
+                      <g transform="translate(-3,0)">
+                        <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+                        <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+                        <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <h2 class="ppt-title">All 7 dots locked in<br><span class="dot-accent">one private layer.</span></h2>
+                  <p class="ppt-desc" style="margin-inline: auto;">
+                    Wave 1 deploys in Weeks 1–2 around your sales and support channels. Wave 2 installs in Days 30–60 across ads, freight, returns, and supplier invoices — with zero tool replacement.
+                  </p>
+                  <div style="margin-top: 26px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <a class="btn btn-emerald" href="./contact.html">Request a private look</a>
+                    <a class="btn btn-outline-dark" href="./lab.html">Test the interactive lab</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="ppt-rail">
+              <div class="ppt-progress-line" id="pptProgressLine"></div>
+              <div class="ppt-dots-nav" role="navigation" aria-label="Presentation slides">
+                <button class="ppt-step-btn is-active" data-wave="front" type="button"><span class="mini-dot"></span>00<span class="lbl">&nbsp;Intro</span></button>
+                <button class="ppt-step-btn" data-wave="front" type="button"><span class="mini-dot"></span>01<span class="lbl">&nbsp;Concierge</span></button>
+                <button class="ppt-step-btn" data-wave="front" type="button"><span class="mini-dot"></span>02<span class="lbl">&nbsp;Recovery</span></button>
+                <button class="ppt-step-btn" data-wave="front" type="button"><span class="mini-dot"></span>03<span class="lbl">&nbsp;Support</span></button>
+                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>04<span class="lbl">&nbsp;Ad Guard</span></button>
+                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>05<span class="lbl">&nbsp;Freight</span></button>
+                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>06<span class="lbl">&nbsp;Returns</span></button>
+                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>07<span class="lbl">&nbsp;Invoice</span></button>
+                <button class="ppt-step-btn" data-wave="back" type="button"><span class="mini-dot"></span>08<span class="lbl">&nbsp;TS@1</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE ALL PAGES (White Theme Card) -->
+    <section class="band">
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head">
           <div>
-            <h2>Two halves. One quiet layer.</h2>
-            <p class="section-intro">
-              Most vendors sell a single chatbot or a static spreadsheet. We install one connected layer that drives revenue on the front end and protects profit on the back end.
+            <h2>Explore the full system</h2>
+            <p class="txt-muted">Five more dedicated pages covering architecture, interactive proof, financial exposure, our operating posture, and private onboarding.</p>
+          </div>
+          <a class="btn btn-emerald" href="./system.html">Open System page</a>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="./system.html" data-spotlight>
+            <span class="mono txt-emerald">01 · ARCHITECTURE</span>
+            <h3>System</h3>
+            <p>Deep view of all 7 named dots and the interactive Shopify, Meta, 3PL, and PDF connection hub.</p>
+            <span class="card-link-arrow">Explore System &rarr;</span>
+          </a>
+          <a class="card" href="./lab.html" data-spotlight>
+            <span class="mono txt-emerald">02 · SANDBOX</span>
+            <h3>Interactive Lab</h3>
+            <p>Scrub a 60-day order trace, wipe a supplier invoice diff, and compare cart recovery tones live.</p>
+            <span class="card-link-arrow">Open Lab &rarr;</span>
+          </a>
+          <a class="card" href="./exposure.html" data-spotlight>
+            <span class="mono txt-emerald">03 · BENCHMARKS</span>
+            <h3>Exposure</h3>
+            <p>USD, GBP, and EUR leakage estimator, 2026 duty &amp; margin pressures, and 2-wave rollout plan.</p>
+            <span class="card-link-arrow">Check Exposure &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Emerald Impact Band -->
+      <div class="band-emerald-wrap" data-reveal>
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <h2 style="color: #fff;">Built for brands that view margin as an investment.</h2>
+            <p style="color: rgba(255,255,255,0.88); margin-top: 14px; max-width: 48ch;">
+              We work strictly with independent US, UK, and European footwear, apparel, and D2C brands running Shopify or Shopify Plus. Read-only start, zero disruption.
             </p>
           </div>
-          <div class="segmented" role="tablist" aria-label="System layer">
-            <button type="button" class="seg-btn is-active" data-layer="front" role="tab" aria-selected="true">Front office (3)</button>
-            <button type="button" class="seg-btn" data-layer="back" role="tab" aria-selected="false">Back office (4)</button>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+            <a class="btn btn-white" href="./contact.html">Request a private look</a>
+            <a class="btn btn-outline-light" href="./about.html">How we work</a>
           </div>
-        </div>
-
-        <div class="layer-grid" id="layerFront" role="tabpanel">
-          <article class="clean-card">
-            <span class="card-index">01</span>
-            <h3>Voice &amp; chat concierge</h3>
-            <p>Instant voice and text product guidance connected to live catalog stock and styling pairs across your primary buyer channels.</p>
-          </article>
-          <article class="clean-card">
-            <span class="card-index">02</span>
-            <h3>Intent-led cart recovery</h3>
-            <p>Re-engages abandoned carts based on real browsing behavior rather than blasting margin-killing blanket discount codes.</p>
-          </article>
-          <article class="clean-card">
-            <span class="card-index">03</span>
-            <h3>Hybrid Tier-1 support</h3>
-            <p>Resolves routine order tracking, sizing, and exchange questions in seconds while routing nuanced escalations straight to your team.</p>
-          </article>
-        </div>
-
-        <div class="layer-grid" id="layerBack" role="tabpanel" hidden>
-          <article class="clean-card">
-            <span class="card-index is-emerald">04</span>
-            <h3>Ad-inventory guard</h3>
-            <p>Flags active paid campaigns driving traffic toward depleted core sizes before ad spend compounds into lost clicks.</p>
-          </article>
-          <article class="clean-card">
-            <span class="card-index is-emerald">05</span>
-            <h3>Freight billing auditor</h3>
-            <p>Identifies dimensional weight and fee drift inside active carrier dispute windows without disrupting warehouse credit terms.</p>
-          </article>
-          <article class="clean-card">
-            <span class="card-index is-emerald">06</span>
-            <h3>Returns &amp; reorder shield</h3>
-            <p>Surfaces slow return-inspection bottlenecks before teams commit cash to duplicate supplier purchase orders.</p>
-          </article>
-          <article class="clean-card">
-            <span class="card-index is-emerald">07</span>
-            <h3>Supplier invoice checker</h3>
-            <p>Audits incoming factory and packaging PDFs for expired tooling charges and silent unit-cost creep prior to wire approval.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE PROOF: Light-mode Activity Ribbon + Paper Rewrite Diff -->
-    <section id="proof" class="section">
-      <div class="container">
-        <div class="section-head split-head">
-          <div>
-            <h2>What changes when nothing slips past</h2>
-            <p class="section-intro">
-              Scrub the 60-day illustrative order trace on the left, or drag the invoice divider on the right.
-            </p>
-          </div>
-          <div class="segmented" role="group" aria-label="Simulation mode">
-            <button type="button" class="seg-btn is-active" data-trace-mode="unwatched" aria-pressed="true">Unaudited</button>
-            <button type="button" class="seg-btn" data-trace-mode="watched" aria-pressed="false">With TS@1</button>
-          </div>
-        </div>
-
-        <div class="duo-grid">
-          <div class="interactive-card" id="activityRibbon">
-            <div class="ic-top">
-              <div>
-                <p class="ic-label">Retained value on $100 order</p>
-                <div class="ic-val-line">
-                  <span class="ic-val mono" id="ribbonVal">$89.50</span>
-                  <span class="ic-unit">of $100.00</span>
-                </div>
-              </div>
-              <span class="delta-pill is-loss" id="ribbonDelta">-$10.50 drag</span>
-            </div>
-
-            <div class="ribbon-chart" id="ribbonChart" role="slider" tabindex="0" aria-label="Scrub Day 0 to Day 60 order margin" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
-              <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="gradLoss" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#991B1B" stop-opacity="0.18"/>
-                    <stop offset="100%" stop-color="#991B1B" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="gradOk" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#00674F" stop-opacity="0.22"/>
-                    <stop offset="100%" stop-color="#00674F" stop-opacity="0"/>
-                  </linearGradient>
-                  <clipPath id="ribbonClip">
-                    <rect id="ribbonClipRect" x="0" y="0" width="600" height="180"/>
-                  </clipPath>
-                </defs>
-                <line x1="0" y1="40" x2="600" y2="40" class="rib-grid"/>
-                <line x1="0" y1="95" x2="600" y2="95" class="rib-grid"/>
-                <line x1="0" y1="150" x2="600" y2="150" class="rib-grid"/>
-                <path id="ribbonBasePath" class="rib-ghost" d=""/>
-                <g clip-path="url(#ribbonClip)">
-                  <path id="ribbonAreaPath" fill="url(#gradLoss)" d=""/>
-                  <path id="ribbonActivePath" class="rib-active" d=""/>
-                </g>
-                <line id="ribbonCursorLine" class="rib-cursor" x1="600" y1="0" x2="600" y2="180"/>
-                <circle id="ribbonHalo" class="rib-halo" cx="600" cy="130" r="10"/>
-                <circle id="ribbonDot" class="rib-dot" cx="600" cy="130" r="4.5"/>
-              </svg>
-              <div class="ribbon-pill" id="ribbonPill">Day 60</div>
-            </div>
-
-            <div class="ribbon-axis mono">
-              <span>Day 0</span>
-              <span>Day 14</span>
-              <span>Day 30</span>
-              <span>Day 42</span>
-              <span>Day 60</span>
-            </div>
-            <p class="ic-note" id="ribbonNote">Day 60 — Illustrative single-order trace reflecting 6–12% unaudited band.</p>
-          </div>
-
-          <div class="interactive-card">
-            <div class="ic-top">
-              <div>
-                <p class="ic-label">Supplier invoice diff</p>
-                <h3 class="ic-title">Billed vs. verified wire</h3>
-              </div>
-              <span class="drag-tag">Drag</span>
-            </div>
-            <div class="diff-legend mono">
-              <span class="is-crimson">Billed · $247,168</span>
-              <span class="is-emerald">Verified · $231,040</span>
-            </div>
-            <div class="diff-stage" id="diffStage">
-              <div class="diff-pane diff-before">
-                <div class="diff-rows">
-                  <div class="diff-row"><span>Production (38.4k u)</span><span class="mono">$211,200</span></div>
-                  <div class="diff-row"><span>Cartons &amp; inserts</span><span class="mono">$19,840</span></div>
-                  <div class="diff-row is-bad"><span>Expired tooling fee</span><span class="mono">$16,128</span></div>
-                  <div class="diff-row is-total"><span>Wire total</span><span class="mono is-crimson">$247,168</span></div>
-                </div>
-              </div>
-              <div class="diff-pane diff-after">
-                <div class="diff-rows">
-                  <div class="diff-row"><span>Production (38.4k u)</span><span class="mono">$211,200</span></div>
-                  <div class="diff-row"><span>Cartons &amp; inserts</span><span class="mono">$19,840</span></div>
-                  <div class="diff-row is-good"><span>Expired tooling fee</span><span class="mono">$0</span></div>
-                  <div class="diff-row is-total"><span>Wire total</span><span class="mono is-emerald">$231,040</span></div>
-                </div>
-              </div>
-              <div class="diff-handle" aria-hidden="true"><span>&#8596;</span></div>
-              <label class="sr-only" for="diffRange">Compare billed vs verified wire total</label>
-              <input id="diffRange" class="diff-range" type="range" min="0" max="100" value="50">
-            </div>
-            <p class="ic-note">Illustrative invoice check holding $16,128 before funds leave the bank.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPOSURE CALCULATOR (USD / GBP / EUR ONLY) -->
-    <section id="calculator" class="section bg-soft border-y">
-      <div class="container calc-grid">
-        <div class="calc-controls">
-          <h2>Estimate your annual blind spot</h2>
-          <p class="section-intro">
-            Industry benchmarks place unaudited margin leakage across growing D2C operations at 6–12% of annual revenue.
-          </p>
-          <div class="control-row">
-            <div class="segmented" role="group" aria-label="Currency">
-              <button type="button" class="seg-btn is-active" data-currency="USD" aria-pressed="true">USD</button>
-              <button type="button" class="seg-btn" data-currency="GBP" aria-pressed="false">GBP</button>
-              <button type="button" class="seg-btn" data-currency="EUR" aria-pressed="false">EUR</button>
-            </div>
-            <output id="revOutput" class="mono rev-output" for="revSlider">$10M / year</output>
-          </div>
-          <label class="sr-only" for="revSlider">Annual revenue in millions</label>
-          <input id="revSlider" class="range-input" type="range" min="5" max="40" step="1" value="10">
-          <div class="range-scale mono">
-            <span id="rangeMin">$5M</span>
-            <span id="rangeMid">$20M</span>
-            <span id="rangeMax">$40M</span>
-          </div>
-        </div>
-
-        <div class="calc-readout" aria-live="polite">
-          <div class="readout-pair">
-            <div>
-              <p class="readout-label">Conservative (6%)</p>
-              <p class="readout-num mono" id="lowLeak">$600K</p>
-            </div>
-            <div>
-              <p class="readout-label">Upper band (12%)</p>
-              <p class="readout-num mono is-emerald" id="highLeak">$1.2M</p>
-            </div>
-          </div>
-          <div class="readout-divider"></div>
-          <p class="readout-note" id="monthlyNote">
-            Roughly $50K to $100K per month crossing between systems without an automated check. Actual impact varies by brand history.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRIVATE REQUEST -->
-    <section id="request" class="section">
-      <div class="container request-grid">
-        <div class="request-copy">
-          <h2>Request a private look</h2>
-          <p class="section-intro">
-            We share full walkthroughs and run private diagnostics directly with qualified US, UK, and European D2C teams. Nothing public, zero disruption.
-          </p>
-          <div class="contact-list">
-            <div class="contact-row">
-              <span class="contact-label">Direct desk</span>
-              <div class="contact-val">
-                <a class="mono" href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
-                <button type="button" class="copy-btn" data-copy="audit@tailorsystems.run.place">Copy</button>
-              </div>
-            </div>
-            <div class="contact-row">
-              <span class="contact-label">Founder</span>
-              <div class="contact-val">
-                <a class="mono" href="mailto:qusai@tailorsystems.run.place">qusai@tailorsystems.run.place</a>
-                <button type="button" class="copy-btn" data-copy="qusai@tailorsystems.run.place">Copy</button>
-              </div>
-            </div>
-          </div>
-          <p class="social-links">
-            <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            &nbsp;·&nbsp;
-            <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X</a>
-            &nbsp;·&nbsp;
-            <a href="https://www.instagram.com/tailorsystems.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </p>
-        </div>
-
-        <div class="request-card">
-          <h3>Prepare your note</h3>
-          <div class="field">
-            <label for="brandInput">Brand name</label>
-            <input id="brandInput" type="text" placeholder="Example: Northline Footwear" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="regionSelect">Primary market</label>
-            <select id="regionSelect">
-              <option value="United States" selected>United States</option>
-              <option value="United Kingdom">United Kingdom</option>
-              <option value="Europe">Europe</option>
-              <option value="Other international">Other international</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="bandSelect">Annual revenue band</label>
-            <select id="bandSelect">
-              <option value="$5M–$15M">$5M–$15M</option>
-              <option value="$15M–$30M" selected>$15M–$30M</option>
-              <option value="$30M+">$30M+</option>
-            </select>
-          </div>
-          <div class="request-actions">
-            <a id="mailtoBtn" class="btn btn-primary" href="mailto:audit@tailorsystems.run.place">Open email draft</a>
-            <button id="copyBriefBtn" type="button" class="btn btn-ghost">Copy note</button>
-          </div>
-          <p id="briefStatus" class="brief-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer border-top">
-    <div class="container footer-inner">
-      <p>Tailor Systems &nbsp;·&nbsp; TS@1 &nbsp;·&nbsp; US, UK &amp; Europe</p>
-      <p><a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a></p>
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+            <g transform="translate(-3,0)">
+              <rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/>
+              <rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/>
+              <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/>
+            </g>
+          </svg>
+          <strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong>
+        </div>
+        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. More sales and protected margin for US, UK, and European D2C brands.</p>
+      </div>
+      <div class="footer-links">
+        <span class="mono" style="color:rgba(255,255,255,0.45);font-size:11.5px;margin-bottom:4px;">PAGES</span>
+        <a href="./index.html">Home &amp; Deck</a>
+        <a href="./system.html">System (7 Dots)</a>
+        <a href="./lab.html">Interactive Lab</a>
+        <a href="./exposure.html">Exposure</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Private look</a>
+      </div>
+      <div class="footer-links">
+        <span class="mono" style="color:rgba(255,255,255,0.45);font-size:11.5px;margin-bottom:4px;">DIRECT</span>
+        <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
+        <a href="mailto:qusai@tailorsystems.run.place">qusai@tailorsystems.run.place</a>
+        <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a>
+      </div>
+      <div class="footer-bottom">
+        <span>TS@1 · US, UK &amp; Europe</span>
+        <span>tailorsystem.work.gd</span>
+      </div>
     </div>
   </footer>
 
-  <script src="./app.js?v=4" defer></script>
+  <script src="./site.js?v=5" defer></script>
 </body>
 </html>

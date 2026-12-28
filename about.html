@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; Posture | Tailor Systems</title>
+  <meta name="description" content="How Tailor Systems builds TS@1 for independent US, UK, and European D2C brands: 95% automated flow, 5% human control, read-only start.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css?v=5">
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
+          <g transform="translate(-3,0)">
+            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
+          </g>
+        </svg>
+        <span>Tailor Systems</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./system.html">System</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./exposure.html">Exposure</a>
+        <a class="is-active" href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+    <a href="./index.html">Home</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a class="is-active" href="./about.html">About</a><a href="./contact.html">Private look</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="live-orb" aria-hidden="true"></span><span>About Tailor Systems</span></div>
+        <h1>Quiet infrastructure.<br><span class="txt-emerald-live">Human final say.</span></h1>
+        <p class="lead">Most brands do not need another flashy dashboard. They need one disciplined layer watching the spaces between Shopify, ads, support, freight, returns, and supplier wires.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top: 12px;">
+      <div class="band-white-wrap" data-reveal>
+        <div class="grid-3">
+          <article class="card" data-spotlight>
+            <span class="mono txt-emerald">PRINCIPLE 01</span>
+            <h3>95% automated, 5% human</h3>
+            <p>Routine monitoring, lookups, and drafting run continuously. Sensitive VIP escalations, ad pauses, disputes, and wire holds always stay with a named operator.</p>
+          </article>
+          <article class="card" data-spotlight>
+            <span class="mono txt-emerald">PRINCIPLE 02</span>
+            <h3>Deterministic math</h3>
+            <p>Models only read messy PDF clauses and draft buyer language. Hard rules handle every dollar, weight tier, quantity, and dispute deadline.</p>
+          </article>
+          <article class="card" data-spotlight>
+            <span class="mono txt-emerald">PRINCIPLE 03</span>
+            <h3>Zero tool replacement</h3>
+            <p>We plug read-only beside Shopify, Meta Ads, WhatsApp/SMS, your 3PL, and email — no painful migrations and no lock-in dashboards.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="band-dark-wrap" data-reveal>
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="pill-emerald" style="background:rgba(16,185,129,0.16);color:#10B981;">Who we partner with</span>
+            <h2 style="color:#fff;margin-top:14px;">Independent US, UK &amp; European D2C brands.</h2>
+            <p style="color:rgba(255,255,255,0.76);margin-top:12px;">Specifically footwear, streetwear, and apparel teams scaling between $5M and $30M+ on Shopify / Shopify Plus who treat operational precision as a compounding edge.</p>
+          </div>
+          <div class="card is-dark" style="padding:28px;">
+            <span class="mono txt-emerald-live" style="font-size:12px;">FOUNDER</span>
+            <h3 style="color:#fff;margin-top:6px;">Qusai Tailor</h3>
+            <p style="margin-top:8px;">Building TS@1 directly with founders, COOs, and finance leads — keeping every deployment small, private, and tied to measurable revenue and protected margin.</p>
+            <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+              <a class="btn btn-sm btn-white" href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-sm btn-outline-light" href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-3,0)"><rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/><rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/><path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/></g></svg><strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong></div>
+        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. US, UK &amp; Europe D2C.</p>
+      </div>
+      <div class="footer-links"><a href="./index.html">Home &amp; Deck</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a></div>
+      <div class="footer-links"><a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a><a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a></div>
+      <div class="footer-bottom"><span>TS@1</span><span>tailorsystem.work.gd</span></div>
+    </div>
+  </footer>
+  <script src="./site.js?v=5" defer></script>
+</body>
+</html>

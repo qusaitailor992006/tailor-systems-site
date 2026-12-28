@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Lab | Tailor Systems</title>
+  <meta name="description" content="Scrub a 60-day order margin trace, wipe a supplier invoice diff, and compare generic vs intent-led cart recovery inside TS@1.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='40' fill='%23FFFFFF'/%3E%3Cg transform='translate(-3,0)'%3E%3Crect x='42' y='68' width='76' height='26' rx='1' fill='%230A0A0A'/%3E%3Crect x='67' y='68' width='26' height='120' rx='1' fill='%230A0A0A'/%3E%3Cpath d='M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162' fill='none' stroke='%2300674F' stroke-width='26'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css?v=5">
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true">
+          <g transform="translate(-3,0)">
+            <rect x="42" y="68" width="76" height="26" rx="1" fill="#0A0A0A"/>
+            <rect x="67" y="68" width="26" height="120" rx="1" fill="#0A0A0A"/>
+            <path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#00674F" stroke-width="26"/>
+          </g>
+        </svg>
+        <span>Tailor Systems</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./system.html">System</a>
+        <a class="is-active" href="./lab.html">Lab</a>
+        <a href="./exposure.html">Exposure</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-emerald btn-desktop" href="./contact.html">Private look</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+    <a href="./index.html">Home</a><a href="./system.html">System</a><a class="is-active" href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="live-orb" aria-hidden="true"></span><span>Interactive view · Illustrative models</span></div>
+        <h1>Inspect <span class="txt-emerald-live">TS@1</span> in motion.</h1>
+        <p class="lead">Every chart and message panel below is labeled clearly as an illustrative preview built to show how the 7 dots protect both revenue and margin.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top: 12px;">
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head">
+          <div>
+            <h2>Back-office trace &amp; invoice diff</h2>
+            <p class="txt-muted">Toggle Unaudited vs With TS@1, scrub Day 0 to Day 60, or drag the wire divider.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Simulation mode">
+            <button type="button" class="seg-btn is-active" data-trace-mode="unwatched" aria-pressed="true">Unaudited</button>
+            <button type="button" class="seg-btn" data-trace-mode="watched" aria-pressed="false">With TS@1</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="interactive-panel" id="activityRibbon">
+            <div class="ic-top">
+              <div>
+                <p class="ic-label">Retained value on $100 order</p>
+                <div class="ic-val-line">
+                  <span class="ic-val mono" id="ribbonVal">$89.50</span>
+                  <span class="ic-unit">of $100.00</span>
+                </div>
+              </div>
+              <span class="delta-pill is-drag" id="ribbonDelta">-$10.50 drag</span>
+            </div>
+            <div class="ribbon-chart" id="ribbonChart" role="slider" tabindex="0" aria-label="Scrub Day 0 to Day 60 order margin" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+              <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gradDrag" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0A0A0A" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="gradOk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00674F" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#00674F" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="ribbonClip"><rect id="ribbonClipRect" x="0" y="0" width="600" height="180"/></clipPath>
+                </defs>
+                <line x1="0" y1="40" x2="600" y2="40" class="rib-grid"/>
+                <line x1="0" y1="95" x2="600" y2="95" class="rib-grid"/>
+                <line x1="0" y1="150" x2="600" y2="150" class="rib-grid"/>
+                <path id="ribbonBasePath" class="rib-ghost" d=""/>
+                <g clip-path="url(#ribbonClip)">
+                  <path id="ribbonAreaPath" fill="url(#gradDrag)" d=""/>
+                  <path id="ribbonActivePath" class="rib-active" d=""/>
+                </g>
+                <line id="ribbonCursorLine" class="rib-cursor" x1="600" y1="0" x2="600" y2="180"/>
+                <circle id="ribbonHalo" class="rib-halo" cx="600" cy="130" r="10"/>
+                <circle id="ribbonDot" class="rib-dot" cx="600" cy="130" r="4.5"/>
+              </svg>
+              <div class="ribbon-pill" id="ribbonPill">Day 60</div>
+            </div>
+            <div class="ribbon-axis mono"><span>Day 0</span><span>Day 14</span><span>Day 30</span><span>Day 42</span><span>Day 60</span></div>
+            <p class="ic-note" id="ribbonNote">Day 60 — Illustrative $10.50 silent drag</p>
+          </div>
+
+          <div class="interactive-panel">
+            <div class="ic-top">
+              <div>
+                <p class="ic-label">Dot 07 · Invoice Check</p>
+                <h3>Billed vs. verified wire</h3>
+              </div>
+              <span class="pill-emerald">Drag</span>
+            </div>
+            <div class="diff-legend mono">
+              <span>Billed · $247,168</span>
+              <span class="txt-emerald">Verified · $231,040</span>
+            </div>
+            <div class="diff-stage" id="diffStage">
+              <div class="diff-pane diff-before">
+                <div class="diff-rows">
+                  <div class="diff-row"><span>Production (38.4k u)</span><span class="mono">$211,200</span></div>
+                  <div class="diff-row"><span>Cartons &amp; inserts</span><span class="mono">$19,840</span></div>
+                  <div class="diff-row is-bad"><span>Expired tooling fee</span><span class="mono">$16,128</span></div>
+                  <div class="diff-row is-total"><span>Wire total</span><span class="mono">$247,168</span></div>
+                </div>
+              </div>
+              <div class="diff-pane diff-after">
+                <div class="diff-rows">
+                  <div class="diff-row"><span>Production (38.4k u)</span><span class="mono">$211,200</span></div>
+                  <div class="diff-row"><span>Cartons &amp; inserts</span><span class="mono">$19,840</span></div>
+                  <div class="diff-row is-good"><span>Expired tooling fee</span><span class="mono">$0</span></div>
+                  <div class="diff-row is-total"><span>Wire total</span><span class="mono txt-emerald">$231,040</span></div>
+                </div>
+              </div>
+              <div class="diff-handle" aria-hidden="true"><span>&#8596;</span></div>
+              <label class="sr-only" for="diffRange">Compare billed vs verified wire total</label>
+              <input id="diffRange" class="diff-range" type="range" min="0" max="100" value="50">
+            </div>
+            <p class="ic-note">Illustrative invoice check holding $16,128 before funds leave the bank.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Front-office Recovery Comparison -->
+      <div class="band-white-wrap" data-reveal>
+        <div class="band-head">
+          <div>
+            <h2>Dot 02 · Recovery tone comparison</h2>
+            <p class="txt-muted">Switch between a typical discount blast and an intent-led message built around real browsing signals.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Cart recovery style">
+            <button type="button" class="seg-btn" data-recovery="generic" aria-pressed="false">Generic 15% off</button>
+            <button type="button" class="seg-btn is-active" data-recovery="smart" aria-pressed="true">TS@1 Recovery</button>
+          </div>
+        </div>
+        <div class="mock-frame">
+          <div class="mock-bar">
+            <span class="mock-lights"><i></i><i></i><i></i></span>
+            <span>recovery-message.preview</span>
+            <span class="mock-tag">Illustrative</span>
+          </div>
+          <div class="mock-body">
+            <div id="recoveryMsg" class="chat-bubble is-agent">Still eyeing the Slate Low in UK 9? Pairs cleanly with relaxed charcoal denim — only 3 pairs left before restock. Want me to hold one for 20 min?</div>
+            <span id="recoveryMeta" class="mock-note">Intent score: 9.1 / 10 · Zero discount burned · Benchmark WhatsApp recovery band: 5–15% (top tier 15–22%)</span>
+          </div>
+        </div>
+        <div style="margin-top: 24px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-emerald" href="./exposure.html">Estimate your exposure &rarr;</a>
+          <a class="btn btn-outline-dark" href="./contact.html">Book a private walkthrough</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-3,0)"><rect x="42" y="68" width="76" height="26" rx="1" fill="#FFFFFF"/><rect x="67" y="68" width="26" height="120" rx="1" fill="#FFFFFF"/><path d="M205 93C201 84 191 81 177 81H165C152 81 145 89 145 101C145 113 153 121 169 125L185 129C199 133 207 141 207 154C207 167 195 175 178 175H162C150 175 142 170 139 162" fill="none" stroke="#10B981" stroke-width="26"/></g></svg>
+          <strong style="color:#fff;font-family:var(--font-display);font-size:16px;">Tailor Systems</strong>
+        </div>
+        <p style="margin:0;max-width:34ch;font-size:14px;">7 AI agents. 1 system. US, UK &amp; Europe D2C.</p>
+      </div>
+      <div class="footer-links"><a href="./index.html">Home &amp; Deck</a><a href="./system.html">System</a><a href="./lab.html">Lab</a><a href="./exposure.html">Exposure</a><a href="./about.html">About</a><a href="./contact.html">Private look</a></div>
+      <div class="footer-links"><a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a><a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X (@tailorsystemsHQ)</a></div>
+      <div class="footer-bottom"><span>TS@1</span><span>tailorsystem.work.gd</span></div>
+    </div>
+  </footer>
+  <script src="./site.js?v=5" defer></script>
+</body>
+</html>
