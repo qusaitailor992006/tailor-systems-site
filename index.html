@@ -69,7 +69,7 @@
       <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
       <span>US, UK &amp; Europe D2C</span>
       <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.instagram.com/tailorsystems.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.instagram.com/tailorsystemshq/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X / Twitter</a>
     </div>
   </nav>
@@ -283,14 +283,35 @@
         <span class="ch-kicker">Briefing &amp; Deep Dives</span>
         <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);margin:0;letter-spacing:-0.035em;">Go deeper into <span class="emerald">TS@1.</span></h2>
 
-        <!-- Clean architectural VSL slot ready for Client #1 video -->
-        <div style="margin-top:32px;border:1px solid var(--line);padding:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;" data-reveal>
-          <div>
-            <span class="mono emerald" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Founder VSL · Reserved Slot</span>
-            <h3 style="margin:8px 0 6px;font-family:var(--font-display);font-size:1.5rem;">Full walkthrough briefing</h3>
-            <p class="muted" style="margin:0;max-width:52ch;font-size:14.5px;">Our public video briefing goes live here after our first live partner deployment. Until then, qualified US, UK, and European brands can request a private walkthrough directly.</p>
+        <!-- Live 14-minute TS@1 Master VSL -->
+        <div id="vslBriefing" style="margin-top:32px;border:1px solid var(--emerald-line);background:#000;overflow:hidden;" data-reveal>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--line);">
+            <div>
+              <span class="mono emerald" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Founder Briefing · 14:01 · Live Now</span>
+              <h3 style="margin:4px 0 0;font-family:var(--font-display);font-size:1.35rem;">Full TS@1 Walkthrough — 7 Agents, 1 System</h3>
+            </div>
+            <a class="pill-cta is-emerald" href="./contact.html">Request private call</a>
           </div>
-          <a class="pill-cta is-emerald" href="./contact.html">Request private walkthrough</a>
+          <div style="position:relative;width:100%;aspect-ratio:16 / 9;background:#000;">
+            <video id="vslVideo" controls playsinline preload="metadata" poster="./assets/vsl-poster.jpg" style="width:100%;height:100%;display:block;background:#000;outline:none;">
+              <source src="./assets/ts-vsl-16x9.mp4" type="video/mp4">
+              Your browser does not support embedded MP4 playback. <a href="./assets/ts-vsl-16x9.mp4" class="emerald">Download the briefing</a>.
+            </video>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:rgba(255,255,255,0.015);" aria-label="Jump to video chapter">
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=0;v.play();">00 Intro</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=62;v.play();">02 Leak Week</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=249;v.play();">01 Concierge</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=290;v.play();">02 Recovery</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=337;v.play();">03 Support</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=380;v.play();">04 Ad Guard</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=418;v.play();">05 Freight</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=451;v.play();">06 Returns</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=486;v.play();">07 Invoices</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=520;v.play();">14-Day Rollout</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=653;v.play();">4 Questions</button>
+            <button type="button" class="pill-cta" style="height:28px;padding:0 11px;font-size:11px;" onclick="var v=document.getElementById('vslVideo');v.currentTime=772;v.play();">Fit &amp; Cohort</button>
+          </div>
         </div>
 
         <div class="hair-grid" data-reveal>
@@ -340,7 +361,7 @@
     <div style="display:flex;gap:20px;flex-wrap:wrap;">
       <a href="mailto:audit@tailorsystems.run.place">audit@tailorsystems.run.place</a>
       <a href="https://www.linkedin.com/in/qusai-tailor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.instagram.com/tailorsystems.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.instagram.com/tailorsystemshq/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://x.com/tailorsystemsHQ" target="_blank" rel="noopener noreferrer">X / Twitter</a>
     </div>
   </footer>
